@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>গ্যালারি | আঞ্জুমানে খেদমতে কোরআন</title>
+<link href="https://fonts.googleapis.com/css2?family=SolaimanLipi:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d2340;
+    --navy-dark: #08172b;
+    --navy-light: #234b76;
+    --green: #1f7e5a;
+    --green-dark: #145a3f;
+    --green-light: #71b594;
+    --gold: #1f7e5a;
+    --gold-light: #a5d1b9;
+    --gold-bg: #eef3fb;
+    --white: #ffffff;
+    --off-white: #f2f7fc;
+    --text-dark: #071a2f;
+    --text-gray: #64798f;
+    --border: rgba(15,35,60,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'SolaimanLipi', sans-serif; color: var(--text-dark); background: var(--off-white); }
+  a { text-decoration: none; }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    background: rgba(255,255,255,0.98);
+    box-shadow: 0 22px 50px rgba(15,35,64,0.12);
+    position: sticky; top: 18px; z-index: 999;
+    transition: all 0.3s; backdrop-filter: blur(18px);
+    border-radius: 22px; margin: 0 18px;
+  }
+  .navbar .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 12px; color: inherit; }
+  .logo-icon { width: 56px; height: 56px; background: linear-gradient(135deg, var(--navy), var(--green-dark)); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .logo-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+  .logo-text .name { font-family: 'SolaimanLipi', serif; font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+  .logo-text .tagline { font-size: 0.72rem; color: var(--green-dark); }
+  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .nav-links a { color: var(--navy); padding: 8px 14px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; transition: all 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--white); background: var(--green); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .btn-lang, .btn-donate { border-radius: 8px; padding: 8px 16px; font-weight: 600; cursor: pointer; border: 1.5px solid rgba(15,35,64,0.12); font-family: 'SolaimanLipi', sans-serif; }
+  .btn-lang { background: var(--white); color: var(--navy); }
+  .btn-lang:hover { background: var(--green); color: #fff; }
+  .btn-donate { background: var(--navy); color: white; border: none; cursor: pointer; }
+  .btn-donate:hover { background: var(--green-dark); }
+  .hamburger { display: none; border: 1.5px solid #ddd; background: none; padding: 6px 10px; border-radius: 6px; font-size: 1.2rem; cursor: pointer; }
+
+  /* ===== MOBILE DRAWER ===== */
+  .mobile-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; background: white; z-index: 9999; padding: 20px; box-shadow: 4px 0 30px rgba(0,0,0,0.15); transform: translateX(-100%); transition: transform 0.3s; overflow-y: auto; }
+  .mobile-drawer.open { transform: translateX(0); }
+  .drawer-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .drawer-header .name { font-family: 'SolaimanLipi', serif; font-size: 1rem; font-weight: 700; color: var(--green-dark); }
+  .drawer-header .sub { font-size: 0.75rem; color: var(--green-light); }
+  .close-btn { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--text-gray); }
+  .drawer-links { list-style: none; }
+  .drawer-links li a { display: block; padding: 13px 0; border-bottom: 1px solid #f0f0f0; color: var(--text-dark); text-decoration: none; font-size: 1rem; font-weight: 500; }
+  .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 9998; display: none; }
+  .drawer-overlay.open { display: block; }
+
+  /* ===== PAGE BANNER ===== */
+  .page-banner { background: linear-gradient(135deg, var(--navy-dark), var(--navy)); padding: 90px 20px; color: #fff; text-align: center; position: relative; overflow: hidden; }
+  .page-banner::before { content: ''; position: absolute; inset: 0; background: url('https://scontent.fdac145-1.fna.fbcdn.net/v/t39.30808-6/481075159_954727863482786_6885628407285016509_n.jpg') center/cover; opacity: 0.08; }
+  .page-banner .banner-content { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+  .page-banner h1 { font-family: 'SolaimanLipi', serif; font-size: clamp(2.8rem, 4.2vw, 4.6rem); margin-bottom: 16px; }
+  .page-banner p { color: rgba(255,255,255,0.85); font-size: 1.05rem; max-width: 700px; margin: 0 auto; }
+
+  /* ===== SECTION ===== */
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  section.gallery-section { padding: 80px 20px; }
+  .section-title { font-family: 'SolaimanLipi', serif; font-size: 2.2rem; font-weight: 700; text-align: center; margin-bottom: 12px; }
+  .section-sub { text-align: center; color: var(--text-gray); font-size: 1rem; margin-bottom: 40px; }
+
+  /* ===== FILTER TABS ===== */
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+  .filter-btn {
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text-gray);
+    font-family: 'SolaimanLipi', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  /* ===== MASONRY GALLERY GRID ===== */
+  .gallery-grid {
+    columns: 3;
+    column-gap: 18px;
+  }
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 18px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    background: #c8e6d9;
+    display: block;
+  }
+  .gallery-item img {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .gallery-placeholder {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #c8e6d9, #a5d1b9);
+    color: var(--green-dark);
+    font-size: 2.5rem;
+    transition: transform 0.4s ease;
+  }
+  .gallery-placeholder span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    opacity: 0.7;
+  }
+  /* different heights for masonry feel */
+  .gallery-item:nth-child(3n+1) .gallery-placeholder { height: 240px; }
+  .gallery-item:nth-child(3n+2) .gallery-placeholder { height: 180px; }
+  .gallery-item:nth-child(3n+3) .gallery-placeholder { height: 280px; }
+
+  .gallery-item .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8,23,43,0.85) 0%, transparent 55%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 18px;
+  }
+  .gallery-item:hover .overlay { opacity: 1; }
+  .gallery-item:hover .gallery-placeholder,
+  .gallery-item:hover img { transform: scale(1.05); }
+  .overlay-title {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .overlay-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(31,126,90,0.9);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+
+  /* ===== LIGHTBOX ===== */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5,15,30,0.96);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.2s;
+  }
+  .lightbox.open { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .lightbox-inner {
+    position: relative;
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: -44px;
+    right: 0;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    opacity: 0.8;
+  }
+  .lightbox-close:hover { opacity: 1; }
+  .lightbox-img-wrap {
+    border-radius: 20px;
+    overflow: hidden;
+    background: #1a2e44;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: none;
+    border-radius: 20px;
+  }
+  .lightbox-placeholder {
+    width: 100%;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: var(--green-light);
+    font-size: 4rem;
+  }
+  .lightbox-placeholder p { font-size: 1rem; color: rgba(255,255,255,0.6); }
+  .lightbox-caption {
+    margin-top: 18px;
+    color: rgba(255,255,255,0.9);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .lightbox-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+    margin-top: 4px;
+  }
+  .lightbox-nav {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .lb-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: #fff;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .lb-btn:hover { background: var(--green); border-color: var(--green); }
+
+  /* ===== STATS STRIP ===== */
+  .stats-strip {
+    background: linear-gradient(135deg, var(--navy), var(--green-dark));
+    border-radius: 24px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+    margin: 60px 0 0;
+    color: #fff;
+  }
+  .stat-num { font-size: 2.2rem; font-weight: 800; color: var(--gold-light); }
+  .stat-label { font-size: 0.88rem; opacity: 0.8; margin-top: 4px; }
+
+  /* ===== CTA ===== */
+  .cta-banner { background: linear-gradient(135deg, var(--navy), var(--green-dark)); border-radius: 24px; padding: 50px 40px; text-align: center; color: #fff; margin-top: 60px; }
+  .cta-banner h2 { margin-bottom: 14px; font-size: 2rem; }
+  .cta-banner p { margin-bottom: 20px; color: rgba(255,255,255,0.9); }
+  .btn-secondary { display: inline-flex; align-items: center; justify-content: center; background: var(--white); color: var(--navy); padding: 14px 28px; border-radius: 999px; font-weight: 700; transition: transform 0.2s; font-family: 'SolaimanLipi', sans-serif; }
+  .btn-secondary:hover { transform: translateY(-2px); }
+
+  /* ===== FOOTER ===== */
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  footer { background: var(--navy-dark); color: rgba(255,255,255,0.9); padding: 60px 20px 20px; }
+  .footer-brand .name { font-family: 'SolaimanLipi', serif; font-size: 1.2rem; font-weight: 700; color: white; margin-bottom: 12px; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.65); }
+  footer h4 { font-size: 0.9rem; color: white; font-weight: 700; margin-bottom: 16px; }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 10px; }
+  footer ul li a { color: rgba(255,255,255,0.7); font-size: 0.85rem; transition: color 0.2s; }
+  footer ul li a:hover { color: var(--gold-light); }
+  .footer-bottom { max-width: 1200px; margin: 20px auto 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .nav-links, .nav-right .btn-lang { display: none; }
+    .hamburger { display: block; }
+    .page-banner { padding: 70px 20px; }
+    .gallery-grid { columns: 2; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .stats-strip { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .gallery-grid { columns: 1; }
+    .stats-strip { grid-template-columns: 1fr 1fr; gap: 16px; padding: 28px 20px; }
+    .cta-banner { padding: 36px 20px; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <img src="logo.jpg" alt="লোগো">
+      </div>
+      <div class="logo-text">
+        <div class="name">আঞ্জুমানে খেদমতে কোরআন</div>
+        <div class="tagline">কোরআনের সেবায় — আলোর পথে</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">হোম</a></li>
+      <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+      <li><a href="programs.html">কার্যক্রমসমূহ</a></li>
+      <li><a href="gallery.html" class="active">গ্যালারি</a></li>
+      <li><a href="index.html#join">আমাদের সাথে যুক্ত হোন</a></li>
+      <li><a href="contact.html">যোগাযোগ</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-lang">বাং</button>
+      <button class="btn-donate" onclick="window.location.href='index.html#donate-section'">দান করুন</button>
+      <button class="hamburger" onclick="openDrawer()">&#9776;</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== MOBILE DRAWER ===== -->
+<div class="drawer-overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="mobile-drawer" id="drawer">
+  <div class="drawer-header">
+    <div>
+      <div class="name">আঞ্জুমানে খেদমতে কোরআন</div>
+      <div class="sub">কোরআনের সেবায় — আলোর পথে</div>
+    </div>
+    <button class="close-btn" onclick="closeDrawer()">&times;</button>
+  </div>
+  <ul class="drawer-links">
+    <li><a href="index.html" onclick="closeDrawer()">হোম</a></li>
+    <li><a href="about.html" onclick="closeDrawer()">আমাদের সম্পর্কে</a></li>
+    <li><a href="programs.html" onclick="closeDrawer()">কার্যক্রমসমূহ</a></li>
+    <li><a href="gallery.html" onclick="closeDrawer()">গ্যালারি</a></li>
+    <li><a href="join.html" onclick="closeDrawer()">আমাদের সাথে যুক্ত হোন</a></li>
+    <li><a href="contact.html" onclick="closeDrawer()">যোগাযোগ</a></li>
+  </ul>
+</div>
+
+<!-- ===== PAGE BANNER ===== -->
+<section class="page-banner">
+  <div class="banner-content">
+    <h1>গ্যালারি</h1>
+    <p>আমাদের কার্যক্রম, অনুষ্ঠান ও সমাজসেবার মুহূর্তগুলো ছবির ভাষায় দেখুন।</p>
+  </div>
+</section>
+
+<!-- ===== GALLERY SECTION ===== -->
+<section class="gallery-section">
+  <div class="section-inner">
+    <h2 class="section-title">আমাদের কার্যক্রমের মুহূর্তসমূহ</h2>
+    <p class="section-sub">দাওয়াহ, শিক্ষা, ত্রাণ ও সমাজসেবার প্রতিটি মুহূর্ত আমাদের হৃদয়ে অমূল্য।</p>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">সকল</button>
+      <button class="filter-btn" data-filter="dawah">দাওয়াহ</button>
+      <button class="filter-btn" data-filter="education">শিক্ষা</button>
+      <button class="filter-btn" data-filter="relief">ত্রাণ ও পুনর্বাসন</button>
+      <button class="filter-btn" data-filter="qurbani">কুরবানী</button>
+      <button class="filter-btn" data-filter="winter">শীতবস্ত্র</button>
+      <button class="filter-btn" data-filter="tree">বৃক্ষরোপণ</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+
+      <div class="gallery-item" data-link="5.jpg" data-category="dawah" data-title="দাওয়াহ মাহফিল ২০২৬" data-desc="বার্ষিক দাওয়াহ মাহফিল, সিলেট" onclick="openLightbox(0)">
+        <img src="5.jpg" alt="দাওয়াহ মাহফিল">
+        <div class="overlay">
+          <div class="overlay-title">দাওয়াহ মাহফিল ২০২৬</div>
+          <div class="overlay-badge">দাওয়াহ</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-link="" data-category="education" data-title="মেধাবী শিক্ষার্থী পুরস্কার" data-desc="মেধাবী কার্যক্রম, ২০২৬" onclick="openLightbox(1)">
+        <div class="gallery-placeholder" style="height:200px;"><span>মেধাবী পুরস্কার</span></div>
+        <div class="overlay">
+          <div class="overlay-title">মেধাবী শিক্ষার্থী পুরস্কার</div>
+          <div class="overlay-badge">শিক্ষা</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-link="" data-category="relief" data-title="বন্যা ত্রাণ বিতরণ" data-desc="বানিয়াচং, সিলেট, ২০২৬" onclick="openLightbox(2)">
+        <div class="gallery-placeholder" style="height:230px;"><span>বন্যা ত্রাণ</span></div>
+        <div class="overlay">
+          <div class="overlay-title">বন্যা ত্রাণ বিতরণ</div>
+          <div class="overlay-badge">ত্রাণ ও পুনর্বাসন</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-link="" data-category="qurbani" data-title="কুরবানীর মাংস বিতরণ" data-desc="ঈদুল আজহা ১৪৪৭" onclick="openLightbox(3)">
+        <div class="gallery-placeholder" style="height:180px;"><span>কুরবানী বিতরণ</span></div>
+        <div class="overlay">
+          <div class="overlay-title">কুরবানীর মাংস বিতরণ</div>
+          <div class="overlay-badge">কুরবানী</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-link="" data-category="tree" data-title="বৃক্ষরোপণ কার্যক্রম" data-desc="সিলেট সদর, ২০২৬" onclick="openLightbox(4)">
+        <div class="gallery-placeholder" style="height:280px;"><span>বৃক্ষরোপণ</span></div>
+        <div class="overlay">
+          <div class="overlay-title">বৃক্ষরোপণ কার্যক্রম</div>
+          <div class="overlay-badge">বৃক্ষরোপণ</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-link="" data-category="winter" data-title="শীতবস্ত্র বিতরণ" data-desc="শীতকালীন সহায়তা, ডিসেম্বর ২০২৫" onclick="openLightbox(5)">
+        <div class="gallery-placeholder" style="height:210px;"><span>শীতবস্ত্র বিতরণ</span></div>
+        <div class="overlay">
+          <div class="overlay-title">শীতবস্ত্র বিতরণ</div>
+          <div class="overlay-badge">শীতবস্ত্র</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-link="" data-category="education" data-title="কুরআন শিক্ষা প্রোগ্রাম" data-desc="মসজিদ ভিত্তিক শিক্ষা কার্যক্রম" onclick="openLightbox(6)">
+        <div class="gallery-placeholder" style="height:250px;"><span>কুরআন শিক্ষা</span></div>
+        <div class="overlay">
+          <div class="overlay-title">কুরআন শিক্ষা প্রোগ্রাম</div>
+          <div class="overlay-badge">শিক্ষা</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-link="" data-category="relief" data-title="এতিম শিশুদের সহায়তা" data-desc="এতিম সহায়তা কার্যক্রম" onclick="openLightbox(7)">
+        <div class="gallery-placeholder" style="height:190px;"><span>এতিম সহায়তা</span></div>
+        <div class="overlay">
+          <div class="overlay-title">এতিম শিশুদের সহায়তা</div>
+          <div class="overlay-badge">ত্রাণ ও পুনর্বাসন</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-link="" data-category="dawah" data-title="জুমার বয়ান ও আলোচনা" data-desc="সাপ্তাহিক দাওয়াহ সভা" onclick="openLightbox(8)">
+        <div class="gallery-placeholder" style="height:240px;"><span>জুমার বয়ান</span></div>
+        <div class="overlay">
+          <div class="overlay-title">জুমার বয়ান ও আলোচনা</div>
+          <div class="overlay-badge">দাওয়াহ</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-link="" data-category="qurbani" data-title="কুরবানী পশু ক্রয়" data-desc="কুরবানী ব্যবস্থাপনা ১৪৪৭" onclick="openLightbox(9)">
+        <div class="gallery-placeholder" style="height:220px;"><span>কুরবানী পশু</span></div>
+        <div class="overlay">
+          <div class="overlay-title">কুরবানী পশু ক্রয়</div>
+          <div class="overlay-badge">কুরবানী</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-link="" data-category="education" data-title="স্বাবলম্বী প্রশিক্ষণ" data-desc="দক্ষতা উন্নয়ন কর্মশালা" onclick="openLightbox(10)">
+        <div class="gallery-placeholder" style="height:200px;"><span>দক্ষতা প্রশিক্ষণ</span></div>
+        <div class="overlay">
+          <div class="overlay-title">স্বাবলম্বী প্রশিক্ষণ</div>
+          <div class="overlay-badge">শিক্ষা</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-link="" data-category="relief" data-title="যাকাত বিতরণ" data-desc="মাসিক যাকাত বিতরণ কার্যক্রম" onclick="openLightbox(11)">
+        <div class="gallery-placeholder" style="height:260px;"><span>যাকাত বিতরণ</span></div>
+        <div class="overlay">
+          <div class="overlay-title">যাকাত বিতরণ</div>
+          <div class="overlay-badge">ত্রাণ ও পুনর্বাসন</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip">
+      <div>
+        <div class="stat-num">৫০০+</div>
+        <div class="stat-label">ছবি সংগৃহীত</div>
+      </div>
+      <div>
+        <div class="stat-num">২০+</div>
+        <div class="stat-label">বিভিন্ন কার্যক্রম</div>
+      </div>
+      <div>
+        <div class="stat-num">১০+</div>
+        <div class="stat-label">বছরের স্মৃতি</div>
+      </div>
+      <div>
+        <div class="stat-num">১০,০০০+</div>
+        <div class="stat-label">উপকারভোগী মানুষ</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-banner">
+      <h2>আপনিও এই যাত্রার অংশ হোন</h2>
+      <p>আপনার দান ও অংশগ্রহণে এই কার্যক্রম আরও বিস্তৃত হোক — আরও মানুষের কাছে পৌঁছাক।</p>
+      <a href="index.html#donate-section" class="btn-secondary">সহযোগিতা করুন</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <div class="lightbox-img-wrap">
+      <img id="lbImage" src="" alt="Lightbox image" style="display:none; width:100%; height:auto; border-radius:20px;">
+      <div class="lightbox-placeholder" id="lbPlaceholder">
+        <span id="lbEmoji">🕌</span>
+        <p id="lbDesc">ছবি শীঘ্রই যুক্ত হবে</p>
+      </div>
+    </div>
+    <div class="lightbox-caption" id="lbTitle">শিরোনাম</div>
+    <div class="lightbox-sub" id="lbSub">বিবরণ</div>
+    <div class="lightbox-nav">
+      <button class="lb-btn" onclick="changeImage(-1)">&#8592;</button>
+      <button class="lb-btn" onclick="changeImage(1)">&#8594;</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="name">আঞ্জুমানে খেদমতে কোরআন</div>
+      <p>এই প্রতিষ্ঠান ইসলামের শিক্ষা, মুসলিম সংস্কৃতি ও ধর্মীয় মূল্যবোধ বিকাশে, পবিত্র কোরআনের সঠিক শিক্ষা প্রচারের লক্ষ্যে আঞ্জুমানে খেদমতে কোরআন প্রতিষ্ঠিত ও পরিচালিত হচ্ছে।<br><br>ঠিকানাঃ কুদরত উল্লাহ জামে মসজিদ, বন্দরবাজার পয়েন্ট, সিলেট</p>
+    </div>
+    <div>
+      <h4>মেনু</h4>
+      <ul>
+        <li><a href="index.html">হোম</a></li>
+        <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+        <li><a href="programs.html">কার্যক্রমসমূহ</a></li>
+        <li><a href="gallery.html">গ্যালারি</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>যুক্ত হোন</h4>
+      <ul>
+        <li><a href="#">নিয়মিত দাতা</a></li>
+        <li><a href="#">সদস্য</a></li>
+        <li><a href="#">আজীবন ও দাতা সদস্য</a></li>
+        <li><a href="#">স্বেচ্ছাসেবক</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>অন্যান্য</h4>
+      <ul>
+        <li><a href="#">যোগাযোগ</a></li>
+        <li><a href="#">গোপনীয়তা নীতি</a></li>
+        <li><a href="#">পরিচালক পরিষদ</a></li>
+        <li><a href="#">বার্ষিক রিপোর্ট</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; ২০২৬ আঞ্জুমানে খেদমতে কোরআন। সর্বস্বত্ব সংরক্ষিত।</span>
+    <span>কুদরত উল্লাহ জামে মসজিদ, বন্দরবাজার পয়েন্ট, সিলেট</span>
+  </div>
+</footer>
+
+<script>
+  // ===== DRAWER =====
+  function openDrawer() {
+    document.getElementById('drawer').classList.add('open');
+    document.getElementById('overlay').classList.add('open');
+  }
+  function closeDrawer() {
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  // ===== FILTER =====
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      galleryItems.forEach(item => {
+        if (filter === 'all' || item.dataset.category === filter) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Replace placeholder cards with actual preview images when data-link is provided
+  galleryItems.forEach(item => {
+    const imageLink = item.dataset.link || '';
+    if (imageLink.trim()) {
+      const placeholder = item.querySelector('.gallery-placeholder');
+      if (placeholder) {
+        const preview = document.createElement('img');
+        preview.src = imageLink;
+        preview.alt = item.dataset.title || 'Gallery image';
+        item.insertBefore(preview, placeholder);
+        placeholder.remove();
+      }
+    }
+  });
+
+  // ===== LIGHTBOX =====
+  const items = Array.from(galleryItems);
+  let currentIndex = 0;
+
+  const emojis = ['🕌','🎓','🌊','🤲','🌱','🧥','📖','👶','🎙️','🐄','🛠️','💰'];
+
+  function openLightbox(index) {
+    currentIndex = index;
+    updateLightbox();
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function updateLightbox() {
+    const item = items[currentIndex];
+    const lbImage = document.getElementById('lbImage');
+    const lbPlaceholder = document.getElementById('lbPlaceholder');
+    const imageLink = item.dataset.link || '';
+    document.getElementById('lbTitle').textContent = item.dataset.title;
+    document.getElementById('lbSub').textContent = item.dataset.desc;
+    document.getElementById('lbEmoji').textContent = emojis[currentIndex] || '🖼️';
+    if (imageLink.trim()) {
+      lbImage.src = imageLink;
+      lbImage.style.display = 'block';
+      lbPlaceholder.style.display = 'none';
+      document.getElementById('lbDesc').textContent = '';
+    } else {
+      lbImage.style.display = 'none';
+      lbPlaceholder.style.display = 'flex';
+      document.getElementById('lbDesc').textContent = 'ছবি শীঘ্রই যুক্ত হবে';
+    }
+  }
+
+  function changeImage(dir) {
+    const visibleItems = items.filter(i => i.style.display !== 'none');
+    const visibleIndex = visibleItems.indexOf(items[currentIndex]);
+    let newVisible = (visibleIndex + dir + visibleItems.length) % visibleItems.length;
+    currentIndex = items.indexOf(visibleItems[newVisible]);
+    updateLightbox();
+  }
+
+  // Close lightbox on backdrop click
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') changeImage(-1);
+    if (e.key === 'ArrowRight') changeImage(1);
+  });
+</script>
+</body>
+</html>

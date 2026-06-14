@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>আঞ্জুমানে খেদমতে কোরআন</title>
+<link href="https://fonts.googleapis.com/css2?family=SolaimanLipi:wght@400;500;600;700;800&family=SolaimanLipi:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d2340;
+    --navy-dark: #08172b;
+    --navy-light: #234b76;
+    --green: #1f7e5a;
+    --green-dark: #145a3f;
+    --green-light: #71b594;
+    --gold: #1f7e5a;
+    --gold-light: #a5d1b9;
+    --gold-bg: #eef3fb;
+    --white: #ffffff;
+    --off-white: #f2f7fc;
+    --text-dark: #071a2f;
+    --text-gray: #64798f;
+    --border: rgba(15,35,60,0.12);
+    --charcoal: #01131f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'SolaimanLipi', sans-serif;
+    color: var(--text-dark);
+    background: var(--off-white);
+  }
+
+  /* ─── TOP BAR ─── */
+  .topbar {
+    background: var(--green-dark);
+    color: #fff;
+    font-size: 0.82rem;
+    padding: 6px 0;
+  }
+  .topbar .inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .topbar a { color: #c6e2f4; text-decoration: none; margin-left: 16px; }
+
+  /* ─── NAVBAR ─── */
+  .navbar {
+    background: rgba(255,255,255,0.98);
+    box-shadow: 0 22px 50px rgba(15,35,64,0.12);
+    position: sticky; top: 18px; z-index: 999;
+    transition: all 0.3s;
+    backdrop-filter: blur(18px);
+    border-radius: 22px;
+    margin: 0 18px;
+  }
+  .navbar .inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 76px;
+  }
+  .navbar .logo {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+  }
+  .logo-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--navy), var(--green-dark));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; color: white; font-weight: 700;
+  }
+  .logo-text .name {
+    font-family: 'SolaimanLipi', serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--navy); line-height: 1.15;
+  }
+  .logo-text .tagline {
+    font-size: 0.72rem; color: var(--white); font-weight: 500;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 4px; list-style: none;
+  }
+  .nav-links a {
+    color: var(--navy); text-decoration: none;
+    padding: 8px 14px; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--white); background: var(--green);
+  }
+  .nav-links a.active { border-bottom: 2px solid transparent; }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .btn-lang {
+    background: var(--white); color: var(--navy);
+    border: 1.5px solid rgba(15,35,64,0.12); border-radius: 6px;
+    padding: 6px 14px; font-family: 'SolaimanLipi', sans-serif; font-size: 0.85rem;
+    cursor: pointer; font-weight: 600; transition: all 0.2s;
+  }
+  .btn-lang:hover { background: var(--green); color: var(--white); }
+
+  .btn-donate {
+    background: var(--navy); color: white;
+    border: none; border-radius: 8px;
+    padding: 10px 22px; font-family: 'SolaimanLipi', sans-serif; font-size: 0.9rem;
+    font-weight: 700; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-donate:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .hamburger {
+    display: none; background: none; border: 1.5px solid #ddd;
+    border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 1.2rem;
+  }
+
+ /* ─── HERO SLIDER ─── */
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .btn-primary {
+      background: var(--gold); color: var(--white);
+      padding: 13px 28px; border-radius: 6px; font-weight: 600;
+      font-size: 0.9rem; text-decoration: none; letter-spacing: 0.03em;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      box-shadow: 0 4px 18px rgba(31,126,90,0.30);
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(31,126,90,0.28); }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.4); color: var(--white);
+      padding: 12px 28px; border-radius: 6px; font-weight: 500;
+      font-size: 0.9rem; text-decoration: none; letter-spacing: 0.03em;
+      transition: background .2s, border-color .2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); }
+
+    .hero-slider {
+      position: relative; width: 100%; height: 88vh; min-height: 560px;
+      overflow: hidden; background: #0a2e1f;
+    }
+    .slide {
+      position: absolute; inset: 0; opacity: 0;
+      transition: opacity 1.1s cubic-bezier(.4,0,.2,1);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .slide.active { opacity: 1; z-index: 2; }
+    .slide-img {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transform: scale(1.06);
+      transition: transform 8s cubic-bezier(.4,0,.2,1);
+    }
+    .slide.active .slide-img { transform: scale(1); }
+
+    /* Multi-layer overlay for depth */
+    .slide-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(5,30,20,0.82) 0%,
+        rgba(5,30,20,0.55) 50%,
+        rgba(5,30,20,0.35) 100%
+      );
+    }
+    .slide-overlay-bottom {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(5,30,20,0.6) 0%, transparent 50%);
+    }
+
+    /* Giant decorative quote watermark */
+    .slide-quote-bg {
+      position: absolute; right: -2%; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'SolaimanLipi', serif;
+      font-size: clamp(8rem, 14vw, 16rem);
+      font-style: italic;
+      color: rgba(255,255,255,0.035);
+      line-height: 1; white-space: nowrap;
+      pointer-events: none; user-select: none;
+      letter-spacing: -0.04em;
+      text-shadow: 0 0 80px rgba(201,150,42,0.04);
+    }
+
+    /* Gold accent line */
+    .slide-accent-line {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, transparent, var(--gold), var(--gold-light), transparent);
+    }
+
+    .slide-content {
+      position: relative; z-index: 3;
+      max-width: 1280px; width: 100%; padding: 0 3rem;
+      margin: 0 auto;
+    }
+    .slide-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 1.4rem;
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold-light); font-weight: 600;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .6s ease .3s, transform .6s ease .3s;
+    }
+    .slide.active .slide-eyebrow { opacity: 1; transform: translateY(0); }
+    .slide-eyebrow-line {
+      width: 36px; height: 2px; background: var(--gold);
+    }
+
+    .slide-quote {
+      font-family: 'SolaimanLipi', serif;
+      font-size: clamp(2rem, 4.5vw, 3.8rem);
+      color: var(--white); line-height: 1.18;
+      margin-bottom: 1.2rem; max-width: 680px;
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .7s ease .45s, transform .7s ease .45s;
+    }
+    .slide.active .slide-quote { opacity: 1; transform: translateY(0); }
+    .slide-quote em { color: var(--gold-light); font-style: italic; }
+
+    .slide-quote-mark {
+      font-family: 'SolaimanLipi', serif;
+      font-size: 5rem; line-height: 0;
+      color: var(--gold); opacity: 0.5;
+      display: inline-block; vertical-align: -0.2em;
+      margin-right: 8px;
+    }
+
+    .slide-sub {
+      color: rgba(255,255,255,0.68); font-size: 1rem; line-height: 1.15;
+      font-weight: 300; max-width: 520px; margin-bottom: 2.4rem;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .7s ease .6s, transform .7s ease .6s;
+    }
+    .slide.active .slide-sub { opacity: 1; transform: translateY(0); }
+
+    .slide-cta {
+      opacity: 0; transform: translateY(16px);
+      transition: opacity .6s ease .75s, transform .6s ease .75s;
+    }
+    .slide.active .slide-cta { opacity: 1; transform: translateY(0); }
+
+    /* Stats bar on last row */
+    .slide-stats {
+      display: flex; gap: 0; margin-top: 3.5rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; overflow: hidden;
+      backdrop-filter: blur(10px); max-width: 520px;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity .6s ease .9s, transform .6s ease .9s;
+    }
+    .slide.active .slide-stats { opacity: 1; transform: translateY(0); }
+    .slide-stat { flex: 1; padding: 1rem; text-align: center; border-right: 1px solid rgba(255,255,255,0.1); }
+    .slide-stat:last-child { border-right: none; }
+    .slide-stat-num { font-family: 'SolaimanLipi', serif; font-size: 1.7rem; color: var(--gold-light); line-height: 1; }
+    .slide-stat-lbl { font-size: 0.68rem; color: rgba(255,255,255,0.5); margin-top: 3px; letter-spacing: 0.06em; text-transform: uppercase; }
+   /* Navigation arrows */
+    .slider-arrow {
+      position: absolute; top: 50%; z-index: 10;
+      transform: translateY(-50%);
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(255,255,255,0.1); border: 1.5px solid rgba(255,255,255,0.2);
+      color: #fff; font-size: 1.2rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .25s, border-color .25s, transform .25s;
+      backdrop-filter: blur(6px);
+    }
+    .slider-arrow:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-50%) scale(1.1); color: var(--charcoal); }
+    .slider-arrow.prev { left: 2rem; }
+    .slider-arrow.next { right: 2rem; }
+
+    /* Dots */
+    .slider-dots {
+      position: absolute; bottom: 2rem; left: 50%;
+      transform: translateX(-50%); z-index: 10;
+      display: flex; gap: 10px; align-items: center;
+    }
+    .slider-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,0.35); border: none; cursor: pointer;
+      transition: background .3s, width .35s, border-radius .35s;
+      padding: 0;
+    }
+    .slider-dot.active {
+      background: var(--gold); width: 28px; border-radius: 4px;
+    } 
+  /* ─── DONATE BOX ─── */
+  .donate-section {
+    background: var(--gold-bg);
+    padding: 50px 20px;
+  }
+  .donate-box {
+    max-width: 1000px; margin: 0 auto;
+    background: var(--gold); border-radius: 16px;
+    padding: 40px; text-align: center;
+  }
+  .donate-box h2 {
+    font-family: 'SolaimanLipi', serif;
+    font-size: 1.8rem; font-weight: 700; margin-bottom: 28px; color: var(--white);
+  }
+  .donate-form {
+    display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+    align-items: flex-end;
+  }
+  .form-group { text-align: right; flex: 1; min-width: 200px; }
+  .form-group label {
+    display: block; font-size: 0.85rem; font-weight: 600;
+    margin-bottom: 8px; color: var(--white);
+  }
+  .form-group label .req { color: #c0392b; }
+  .form-group select, .form-group input {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid rgba(0,0,0,0.15); border-radius: 8px;
+    font-family: 'SolaimanLipi', sans-serif; font-size: 0.9rem; background: white;
+    outline: none; transition: border 0.2s;
+  }
+  .form-group select:focus, .form-group input:focus {
+    border-color: var(--green);
+  }
+  .btn-donate-big {
+    background: var(--white); color: black;
+    border: none; border-radius: 8px;
+    padding: 13px 32px; font-family: 'SolaimanLipi', sans-serif; font-size: 1rem;
+    font-weight: 700; cursor: pointer; transition: all 0.2s;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .btn-donate-big:hover { background: var(--green); }
+  .donate-note {
+    margin-top: 14px; font-size: 0.82rem; color: #4a3000;
+  }
+  .donate-note a { color: var(--white); font-weight: 600; }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 80px 20px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-title {
+    font-family: 'SolaimanLipi', serif;
+    font-size: 2.2rem; font-weight: 700; text-align: center;
+    color: var(--text-dark); margin-bottom: 12px;
+  }
+  .section-sub {
+    text-align: center; color: var(--text-gray);
+    font-size: 1rem; margin-bottom: 50px;
+  }
+
+  /* ─── ABOUT ─── */
+  .about-section { background: var(--white); }
+  .about-cards {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 0;
+    border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  }
+  .about-card {
+    padding: 44px 32px; text-align: center;
+    border-right: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .about-card:last-child { border-right: none; }
+  .about-card:hover { background: var(--off-white); }
+  .about-card .icon-circle {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .about-card .icon-circle svg { width: 32px; height: 32px; fill: white; }
+  .about-card h3 {
+    font-family: 'SolaimanLipi', serif;
+    font-size: 1.4rem; font-weight: 700;
+    margin-bottom: 14px; color: var(--green-dark);
+  }
+  .about-card p { color: var(--text-gray); font-size: 0.9rem; line-height: 1.15; }
+  .about-more {
+    text-align: center; margin-top: 40px;
+  }
+  .btn-green-outline {
+    background: transparent; color: var(--green);
+    border: 2px solid var(--green); border-radius: 8px;
+    padding: 12px 28px; font-family: 'SolaimanLipi', sans-serif; font-size: 0.95rem;
+    font-weight: 700; cursor: pointer; transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-green-outline:hover { background: var(--green); color: white; }
+
+  /* ─── PROGRAMS - AUTO RIBBON ─── */
+  .programs-section { background: var(--off-white); }
+  .programs-ribbon-wrapper {
+    overflow: hidden;
+    position: relative;
+    padding: 10px 0;
+  }
+  .programs-ribbon-wrapper::before,
+  .programs-ribbon-wrapper::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; width: 80px;
+    z-index: 2; pointer-events: none;
+  }
+  .programs-ribbon-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, var(--off-white), transparent);
+  }
+  .programs-ribbon-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, var(--off-white), transparent);
+  }
+  .programs-ribbon {
+    display: flex;
+    gap: 24px;
+    animation: scrollRibbon 25s linear infinite;
+    width: max-content;
+  }
+  .programs-ribbon:hover {
+    animation-play-state: paused;
+  }
+  @keyframes scrollRibbon {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .program-card {
+    background: white; border-radius: 14px;
+    overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    min-width: 340px; max-width: 340px;
+    flex-shrink: 0;
+  }
+  .program-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+  .program-img {
+    height: 200px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .program-img.green-bg { background: linear-gradient(135deg, #1a7a3c, #0f5a2a); }
+  .program-img.gold-bg { background: linear-gradient(135deg, var(--navy), var(--gold)); }
+  .program-img .program-icon-box {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); display: flex;
+    align-items: center; justify-content: center;
+  }
+  .program-img .program-icon-box svg { width: 40px; height: 40px; fill: white; }
+  .program-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(255,255,255,0.2); color: white;
+    font-size: 0.75rem; padding: 4px 10px; border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .program-body { padding: 24px; }
+  .program-type {
+    font-size: 0.78rem; color: var(--green); font-weight: 600;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 5px;
+  }
+  .program-body h3 {
+    font-family: 'SolaimanLipi', sans-serif;
+    font-size: 1.2rem; font-weight: 700; margin-bottom: 10px;
+    color: var(--text-dark);
+  }
+  .program-body p { color: var(--text-gray); font-size: 0.88rem; line-height: 1.15; }
+  .program-btn {
+    display: block; margin-top: 18px;
+    text-align: center; padding: 10px;
+    border: 1.5px solid var(--border); border-radius: 8px;
+    color: var(--green); font-size: 0.88rem; font-weight: 600;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .program-btn:hover { background: var(--green); color: white; border-color: var(--green); }
+  .programs-more { text-align: center; margin-top: 36px; }
+  .btn-green {
+    background: var(--green); color: white;
+    border: none; border-radius: 8px;
+    padding: 13px 30px; font-family: 'SolaimanLipi', sans-serif; font-size: 0.95rem;
+    font-weight: 700; cursor: pointer; transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-green:hover { background: var(--green-dark); }
+
+  /* ─── DONATION FUNDS ─── */
+  .funds-section { background: var(--white); }
+  .funds-section .section-inner { position: relative; }
+  .funds-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+  }
+  .fund-card {
+    border-radius: 14px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+  }
+  .fund-card:hover { transform: translateY(-5px); }
+  .fund-img {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .fund-img.green-bg { background: linear-gradient(135deg, #1a7a3c, #0f5a2a); }
+  .fund-img.blue-bg { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); }
+  .fund-img.gold-bg { background: linear-gradient(135deg, var(--navy), var(--gold)); }
+  .fund-img .fund-icon-box {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); display: flex;
+    align-items: center; justify-content: center;
+  }
+  .fund-img .fund-icon-box svg { width: 40px; height: 40px; fill: white; }
+  .fund-body { padding: 24px; }
+  .fund-body h3 {
+    font-family: 'SolaimanLipi', sans-serif;
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; text-align: center;
+  }
+  .fund-body p { color: var(--text-gray); font-size: 0.85rem; line-height: 1.15; text-align: center; margin-bottom: 16px; }
+  .btn-fund {
+    display: block; text-align: center;
+    background: var(--green); color: white;
+    border: none; border-radius: 8px; padding: 11px;
+    font-family: 'SolaimanLipi', sans-serif; font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; transition: background 0.2s; text-decoration: none;
+  }
+  .btn-fund:hover { background: var(--green-dark); }
+  .funds-more { text-align: center; margin-top: 36px; }
+
+  /* ─── VIDEO ─── */
+  .video-section { background: var(--off-white); }
+  .video-label {
+    display: inline-block; background: rgba(15,35,64,0.12); color: var(--green-dark);
+    border-radius: 20px; padding: 4px 14px; font-size: 0.8rem; font-weight: 600;
+    margin-bottom: 12px; text-align: center; width: 100%;
+  }
+  .video-wrapper {
+    max-width: 700px; margin: 0 auto;
+    border-radius: 16px; overflow: hidden;
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    position: relative; aspect-ratio: 16/9;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .video-thumbnail-text {
+    text-align: center; color: white; padding: 30px;
+  }
+  .video-thumbnail-text h3 {
+    font-family: 'SolaimanLipi', sans-serif;
+    font-size: 1.8rem; font-weight: 700; margin-bottom: 10px;
+  }
+  .play-btn {
+    width: 64px; height: 64px; background: rgba(255,255,255,0.9);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin: 20px auto;
+    transition: transform 0.2s;
+  }
+  .play-btn svg { width: 24px; height: 24px; fill: var(--green); margin-left: 4px; }
+  .video-wrapper:hover .play-btn { transform: scale(1.1); }
+
+  /* ─── GALLERY ─── */
+  .gallery-section { background: var(--white); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr); gap: 12px;
+  }
+  .gallery-item {
+    border-radius: 10px; overflow: hidden;
+    aspect-ratio: 4/3;
+    background: var(--off-white);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+  .gallery-item:hover { transform: scale(1.02); }
+  .g1 { background: linear-gradient(135deg, #1a7a3c, #2d9e4f); }
+  .g2 { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); }
+  .g3 { background: linear-gradient(135deg, var(--navy), var(--green-dark)); }
+  .g4 { background: linear-gradient(135deg, #1f4e7b, var(--navy)); }
+  .g5 { background: linear-gradient(135deg, var(--green), var(--navy)); }
+  .g6 { background: linear-gradient(135deg, var(--green-dark), #134837); }
+  .gallery-item .gallery-placeholder {
+    color: rgba(255,255,255,0.5); font-size: 0.9rem; font-weight: 500;
+  }
+  .gallery-more { text-align: center; margin-top: 28px; }
+
+  /* ─── JOIN ─── */
+  .join-section { background: var(--off-white); }
+  .join-title {
+    font-family: 'SolaimanLipi', serif;
+    font-size: 2.2rem; font-weight: 700; text-align: center;
+    margin-bottom: 8px;
+  }
+  .join-sub { text-align: center; color: var(--text-gray); margin-bottom: 40px; }
+  .join-grid {
+    display: grid; grid-template-columns: 1fr;
+    gap: 16px; max-width: 800px; margin: 0 auto;
+  }
+  .join-card-big {
+    background: var(--green); color: white;
+    border-radius: 16px; padding: 40px; text-align: center;
+    cursor: pointer; transition: background 0.2s;
+    border: 2px dashed rgba(255,255,255,0.3);
+  }
+  .join-card-big:hover { background: var(--green-dark); }
+  .join-card-big .icon-box { margin-bottom: 12px; }
+  .join-card-big .icon-box svg { width: 48px; height: 48px; fill: white; }
+  .join-card-big h3 {
+    font-family: 'SolaimanLipi', serif;
+    font-size: 1.4rem; font-weight: 700;
+  }
+  .join-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .join-card {
+    border-radius: 14px; padding: 32px 20px; text-align: center;
+    cursor: pointer; transition: transform 0.2s; color: white;
+  }
+  .join-card:hover { transform: translateY(-4px); }
+  .join-card .icon-box { margin-bottom: 10px; }
+  .join-card .icon-box svg { width: 40px; height: 40px; fill: white; }
+  .join-card h3 {
+    font-family: 'SolaimanLipi', serif;
+    font-size: 1.05rem; font-weight: 700;
+  }
+  .join-blue { background: var(--navy-light); }
+  .join-gold { background: var(--gold); }
+  .join-purple { background: var(--navy-dark); }
+
+  /* ─── INSTITUTIONS ─── */
+  .inst-section { background: var(--white); }
+  .inst-logos {
+    display: flex; gap: 30px; justify-content: center;
+    flex-wrap: wrap; margin-bottom: 50px;
+  }
+  .inst-logo {
+    background: var(--off-white); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 28px;
+    font-size: 0.85rem; font-weight: 600; color: var(--green-dark);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* ─── NEWSLETTER ─── */
+  .newsletter-section {
+    background: var(--navy);
+    padding: 60px 20px;
+  }
+  .newsletter-inner { max-width: 600px; margin: 0 auto; text-align: center; }
+  .newsletter-inner h2 {
+    font-family: 'SolaimanLipi', serif;
+    font-size: 1.8rem; color: white; font-weight: 700; margin-bottom: 24px;
+  }
+  .newsletter-form {
+    display: flex; gap: 0; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .newsletter-form input {
+    flex: 1; padding: 14px 18px; font-family: 'SolaimanLipi', sans-serif; font-size: 0.9rem;
+    border: none; outline: none;
+  }
+  .newsletter-form button {
+    background: var(--gold); color: white; border: none;
+    padding: 14px 24px; font-family: 'SolaimanLipi', sans-serif; font-size: 0.9rem;
+    font-weight: 700; cursor: pointer; transition: background 0.2s;
+  }
+  .newsletter-form button:hover { background: var(--gold-light); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy-dark);
+    color: rgba(255,255,255,0.9);
+    padding: 60px 20px 20px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+    padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand .name {
+    font-family: 'SolaimanLipi', serif;
+    font-size: 1.2rem; font-weight: 700; color: white; margin-bottom: 12px;
+  }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.15; }
+  footer h4 {
+    font-size: 0.9rem; color: white; font-weight: 700;
+    margin-bottom: 16px;
+  }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 10px; }
+  footer ul li a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 0.85rem; transition: color 0.2s;
+  }
+  footer ul li a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    max-width: 1200px; margin: 20px auto 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; color: rgba(255,255,255,0.4);
+  }
+
+  /* ─── MOBILE ─── */
+  .mobile-drawer {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: 300px; background: white; z-index: 9999;
+    padding: 20px; box-shadow: 4px 0 30px rgba(0,0,0,0.15);
+    transform: translateX(-100%); transition: transform 0.3s;
+    overflow-y: auto;
+  }
+  .mobile-drawer.open { transform: translateX(0); }
+  .drawer-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+  }
+  .drawer-header .name {
+    font-family: 'SolaimanLipi', serif;
+    font-size: 1rem; font-weight: 700; color: var(--green-dark);
+  }
+  .drawer-header .sub { font-size: 0.75rem; color: var(--green-light); }
+  .close-btn {
+    background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #666;
+  }
+  .drawer-links { list-style: none; }
+  .drawer-links li a {
+    display: block; padding: 13px 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: var(--text-dark); text-decoration: none;
+    font-size: 1rem; font-weight: 500;
+  }
+  .drawer-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+    z-index: 9998; display: none;
+  }
+  .drawer-overlay.open { display: block; }
+
+  /* ─── FLOATING CHAT BTN ─── */
+  .chat-btn {
+    position: fixed; bottom: 24px; right: 24px; z-index: 998;
+    width: 52px; height: 52px; background: var(--green);
+    border-radius: 50%; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    box-shadow: 0 4px 16px rgba(26,122,60,0.4);
+    transition: transform 0.2s;
+  }
+  .chat-btn svg { width: 24px; height: 24px; fill: white; }
+  .chat-btn:hover { transform: scale(1.1); }
+
+  @media (max-width: 900px) {
+    .nav-links, .nav-right .btn-lang { display: none; }
+    .hamburger { display: block; }
+    .hero-content { grid-template-columns: 1fr; gap: 40px; }
+    .hero h1 { font-size: 2.2rem; }
+    .hero-right { display: none; }
+    .about-cards, .funds-grid, .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+    .about-card { border-right: none; border-bottom: 1px solid var(--border); }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .join-row { grid-template-columns: 1fr; }
+    .donate-form { flex-direction: column; }
+    .program-card { min-width: 280px; max-width: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="inner">
+    <span>কুদরত উল্লাহ জামে মসজিদ, বন্দরবাজার পয়েন্ট, সিলেট</span>
+    <div>
+      <a href="tel:+8801700000000">যোগাযোগ</a>
+      <a href="#">ইমেইল</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <img src="logo.jpg" alt="আঞ্জুমানে খেদমতে কোরআন লোগো" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+      </div>
+      <div class="logo-text">
+        <div class="name">আঞ্জুমানে খেদমতে কোরআন</div>
+        <div class="tagline">কোরআনের সেবায় — আলোর পথে</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">হোম</a></li>
+      <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+      <li><a href="programs.html">কার্যক্রমসমূহ</a></li>
+      <li><a href="gallery.html">গ্যালারি</a></li>
+      <li><a href="join.html">আমাদের সাথে যুক্ত হোন</a></li>
+      <li><a href="contact.html">যোগাযোগ</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-lang">বাং</button>
+      <button class="btn-donate" onclick="document.getElementById('donate-section').scrollIntoView({behavior:'smooth'})">দান করুন</button>
+      <button class="hamburger" onclick="openDrawer()">&#9776;</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer-overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="mobile-drawer" id="drawer">
+  <div class="drawer-header">
+    <div>
+      <div class="name">আঞ্জুমানে খেদমতে কোরআন</div>
+      <div class="sub">কোরআনের সেবায় — আলোর পথে</div>
+    </div>
+    <button class="close-btn" onclick="closeDrawer()">&times;</button>
+  </div>
+  <ul class="drawer-links">
+    <li><a href="index.html" onclick="closeDrawer()">হোম</a></li>
+    <li><a href="about.html" onclick="closeDrawer()">আমাদের সম্পর্কে</a></li>
+    <li><a href="programs.html" onclick="closeDrawer()">কার্যক্রমসমূহ</a></li>
+    <li><a href="gallery.html" onclick="closeDrawer()">গ্যালারি</a></li>
+    <li><a href="join.html" onclick="closeDrawer()">আমাদের সাথে যুক্ত হোন</a></li>
+    <li><a href="contact.html" onclick="closeDrawer()">যোগাযোগ</a></li>
+  </ul>
+</div>
+
+<!-- HERO WITH SLIDESHOW -->
+<section class="hero-slider" id="heroSlider">
+
+  <!-- SLIDE 1 — Organization Introduction -->
+  <div class="slide active" id="slide-0">
+    <div class="slide-img" style="background-image: url('5.jpg'); background-size: cover; background-position: center;"></div>
+
+    <div class="slide-overlay"></div>
+    <div class="slide-overlay-bottom"></div>
+    <div class="slide-accent-line"></div>
+    <div class="slide-quote-bg">কোরআন</div>
+    <div class="slide-content">
+      <div class="slide-eyebrow">
+        <div class="slide-eyebrow-line"></div>
+        আঞ্জুমানে খেদমতে কোরআন
+      </div>
+      <div class="slide-quote">
+        <span class="slide-quote-mark">"</span>কোরআনের <em>সেবায়</em> — উম্মাহর <em>আলো</em> ছড়িয়ে দিতে
+      </div>
+      <p class="slide-sub">আঞ্জুমানে খেদমতে কোরআন কুদরত উল্লাহ জামে মসজিদ থেকে কোরআনের শিক্ষা, দাওয়াহ ও প্রচার কার্যক্রম পরিচালনা করে আসছে।</p>
+      <div class="slide-cta">
+        <a href="about.html" class="btn-primary" style="color:#FFFFFF;">আমাদের সম্পর্কে জানুন →</a>
+        &nbsp;&nbsp;
+        <a href="join.html" class="btn-outline">যুক্ত হোন</a>
+      </div>
+      <div class="slide-stats">
+        <div class="slide-stat"><div class="slide-stat-num">৫০+</div><div class="slide-stat-lbl">বছরের অভিজ্ঞতা</div></div>
+        <div class="slide-stat"><div class="slide-stat-num">১০০০+</div><div class="slide-stat-lbl">শিক্ষার্থী</div></div>
+        <div class="slide-stat"><div class="slide-stat-num">৫০+</div><div class="slide-stat-lbl">কার্যক্রম</div></div>
+        <div class="slide-stat"><div class="slide-stat-num">২৪/৭</div><div class="slide-stat-lbl">সেবা</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 — Quran Education -->
+  <div class="slide" id="slide-1">
+    <div class="slide-img" style="background-image: url('4.jpg'); background-size: cover; background-position: center;"></div>
+    <div class="slide-overlay" style="background:linear-gradient(to right,rgba(45,90,61,0.85) 0%,rgba(45,90,61,0.55) 55%,rgba(45,90,61,0.28) 100%);"></div>
+    <div class="slide-overlay-bottom"></div>
+    <div class="slide-accent-line" style="background:linear-gradient(to bottom,transparent,var(--gold),var(--gold-light),transparent);"></div>
+    <div class="slide-quote-bg">শিক্ষা</div>
+    <div class="slide-content">
+      <div class="slide-eyebrow" style="color:var(--gold-light);">
+        <div class="slide-eyebrow-line" style="background:var(--gold);"></div>
+        কোরআন শিক্ষা কার্যক্রম
+      </div>
+      <div class="slide-quote">
+        <span class="slide-quote-mark" style="color:var(--gold);">"</span>কোরআন তিলাওয়াত, তাজবিদ, হিফজ ও তাফসিরের <em style="color:var(--gold-light);">সম্পূর্ণ শিক্ষা</em>
+      </div>
+      <p class="slide-sub">রমাদানে বিশেষ নিবিড় প্রশিক্ষণ, নিয়মিত ক্লাস এবং অনলাইন শিক্ষার মাধ্যমে কোরআনের সঠিক তিলাওয়াত শিখুন।</p>
+      <div class="slide-cta">
+        <a href="#programs" class="btn-primary" style="background:var(--gold);box-shadow:0 4px 16px rgba(31,126,90,0.35); color:var(--white);">শিক্ষা কার্যক্রম দেখুন →</a>
+        &nbsp;&nbsp;
+        <a href="#join" class="btn-outline" style="color:#FFFFFF;">যোগদান করুন</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 — Dawah Activities -->
+  <div class="slide" id="slide-2">
+    <div class="slide-img" style="background-image: url('1.jpg'); background-size: cover; background-position: center;"></div>
+    <div class="slide-overlay" style="background:linear-gradient(to right,rgba(26,58,42,0.85) 0%,rgba(26,58,42,0.55) 55%,rgba(26,58,42,0.28) 100%);"></div>
+    <div class="slide-overlay-bottom"></div>
+    <div class="slide-accent-line" style="background:linear-gradient(to bottom,transparent,var(--green-light),var(--green),transparent);"></div>
+    <div class="slide-quote-bg">দাওয়াহ</div>
+    <div class="slide-content">
+      <div class="slide-eyebrow" style="color:var(--green-light);">
+        <div class="slide-eyebrow-line" style="background:var(--green);"></div>
+        তাফসীরুল কোরআন মাহফিল
+      </div>
+      <div class="slide-quote">
+        <span class="slide-quote-mark" style="color:var(--green);">"</span>কোরআনের <em style="color:var(--green-light);">বাণী</em> সকলের কাছে পৌঁছে দেওয়া
+      </div>
+      <p class="slide-sub">বিশিষ্ট আলেম-উলামাদের তাফসির ও ব্যাখ্যামূলক মাহফিলের মাধ্যমে কোরআনের আলো ছড়িয়ে দিচ্ছি।</p>
+      <div class="slide-cta">
+        <a href="#programs" class="btn-primary" style="background:var(--green);box-shadow:0 4px 16px rgba(26,122,60,0.35); color:#FFFFFF;">মাহফিল সমূহ দেখুন →</a>
+        &nbsp;&nbsp;
+        <a href="#gallery" class="btn-outline" style="color:#FFFFFF;">গ্যালারি দেখুন</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 — Community Impact -->
+  <div class="slide" id="slide-3">
+    <div class="slide-img" style="background-image: url('2.jpg'); background-size: cover; background-position: center;"></div>
+    <div class="slide-overlay" style="background:linear-gradient(to right,rgba(15,58,31,0.85) 0%,rgba(15,58,31,0.55) 55%,rgba(15,58,31,0.28) 100%);"></div>
+    <div class="slide-overlay-bottom"></div>
+    <div class="slide-accent-line"></div>
+    <div class="slide-quote-bg">সেবা</div>
+    <div class="slide-content">
+      <div class="slide-eyebrow">
+        <div class="slide-eyebrow-line"></div>
+        সমাজ সেবা ও প্রচার
+      </div>
+      <div class="slide-quote">
+        <span class="slide-quote-mark">"</span>কোরআনের <em>আলো</em> দিয়ে সমাজকে <em>আলোকিত</em> করা
+      </div>
+      <p class="slide-sub">প্রকাশনা, বই বিতরণ, কর্মশালা এবং সমাজের সকল স্তরে কোরআন শিক্ষা প্রচারের মাধ্যমে উম্মাহর সেবা করছি।</p>
+      <div class="slide-cta">
+        <a href="#donate-section" class="btn-primary" style="color:#FFFFFF;">সাহায্য করুন →</a>
+        &nbsp;&nbsp;
+        <a href="#join" class="btn-outline">যুক্ত হোন</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <button class="slider-arrow prev" onclick="sliderMove(-1)" aria-label="Previous slide">&#8592;</button>
+  <button class="slider-arrow next" onclick="sliderMove(1)" aria-label="Next slide">&#8594;</button>
+
+  <!-- Dots -->
+  <div class="slider-dots">
+    <button class="slider-dot active" onclick="sliderGoto(0)"></button>
+    <button class="slider-dot" onclick="sliderGoto(1)"></button>
+    <button class="slider-dot" onclick="sliderGoto(2)"></button>
+    <button class="slider-dot" onclick="sliderGoto(3)"></button>
+  </div>
+
+</section>
+
+<!-- DONATE BOX -->
+<div class="donate-section" id="donate-section">
+  <div class="donate-box">
+    <h2>আপনার অনুদান প্রদান করুন</h2>
+    <div class="donate-form">
+      <div class="form-group">
+        <label>তহবিল <span class="req">*</span></label>
+        <select>
+          <option value="">নির্বাচন করুন</option>
+          <option>তাফসীরুল কোরআন মাহফিল</option>
+          <option>রমাদান কোরআন প্রশিক্ষণ</option>
+          <option>সাধারণ তহবিল</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>মোবাইল / ইমেইল <span class="req">*</span></label>
+        <input type="text" placeholder="মোবাইল নম্বর / ইমেইল লিখুন">
+      </div>
+      <div class="form-group">
+        <label>পরিমাণ <span class="req">*</span></label>
+        <input type="number" placeholder="৳ সংখ্যায় লিখুন">
+      </div>
+      <button class="btn-donate-big">দান করুন</button>
+    </div>
+    
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <h2 class="section-title">উম্মাহর স্বার্থে, কোরআনের সাথে</h2>
+    <p class="section-sub">কোরআনের আলো ছড়িয়ে দিতে আমাদের তিনটি মূল কার্যক্ষেত্র</p>
+    <div class="about-cards">
+      <div class="about-card">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+        </div>
+        <h3>শিক্ষা</h3>
+        <p>কোরআন তিলাওয়াত, তাজবিদ ও হিফজের পাশাপাশি কোরআনের অর্থ ও তাফসির শিক্ষার ব্যবস্থা করা হয়। রমাদানে বিশেষ নিবিড় প্রশিক্ষণ কার্যক্রম পরিচালিত হয়।</p>
+      </div>
+      <div class="about-card">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <h3>দাওয়াহ</h3>
+        <p>তাফসীরুল কোরআন মাহফিলের মাধ্যমে ব্যাপক জনগোষ্ঠীর কাছে কোরআনের বাণী পৌঁছে দেওয়া হয়। মসজিদ ভিত্তিক হালাকাহ ও অনলাইন কার্যক্রমও পরিচালিত হয়।</p>
+      </div>
+      <div class="about-card">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+        </div>
+        <h3>প্রচার</h3>
+        <p>কোরআনের সঠিক শিক্ষা প্রচারের জন্য প্রকাশনা, বই বিতরণ এবং কোরআন শিক্ষামূলক কর্মশালার আয়োজন করা হয়। সমাজের সকল স্তরে কোরআনের আলো পৌঁছানো আমাদের লক্ষ্য।</p>
+      </div>
+    </div>
+    <div class="about-more">
+      <a href="about.html" class="btn-green-outline">আরও জানুন &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS - AUTO RIBBON -->
+<section class="programs-section" id="programs">
+  <div class="section-inner">
+    <h2 class="section-title">চলমান কার্যক্রমসমূহ</h2>
+    <p class="section-sub">আমাদের নিয়মিত ও বিশেষ কার্যক্রমে অংশগ্রহণ করুন</p>
+  </div>
+  <div class="programs-ribbon-wrapper">
+    <div class="programs-ribbon" id="programsRibbon">
+
+      <div class="program-card">
+        <div class="program-img green-bg">
+          <div class="program-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H6V4h2v8l2.5-1.5L13 12V4h5v16z"/></svg>
+          </div>
+          <div class="program-badge">নিয়মিত কার্যক্রম</div>
+        </div>
+        <div class="program-body">
+          <div class="program-type">ইসলামি কার্যক্রম</div>
+          <h3>তাফসীরুল কোরআন মাহফিল</h3>
+          <p>পবিত্র কোরআনের তাফসির ও ব্যাখ্যামূলক মাহফিলের আয়োজন করা হয়, যেখানে বিশিষ্ট আলেম-উলামা অংশগ্রহণ করেন।</p>
+          <a href="programs.html" class="program-btn">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <div class="program-img gold-bg">
+          <div class="program-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></svg>
+          </div>
+          <div class="program-badge">বার্ষিক কার্যক্রম</div>
+        </div>
+        <div class="program-body">
+          <div class="program-type">শিক্ষামূলক কার্যক্রম</div>
+          <h3>রমাদানে কোরআন প্রশিক্ষণ</h3>
+          <p>পবিত্র রমাদান মাসে বিশেষ কোরআন প্রশিক্ষণ কার্যক্রম পরিচালিত হয়। সহিহ তিলাওয়াত ও তাজবিদ শিক্ষা।</p>
+          <a href="programs.html" class="program-btn">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <div class="program-img" style="background: linear-gradient(135deg, var(--green), var(--green-dark));">
+          <div class="program-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <div class="program-badge">বিশেষ কার্যক্রম</div>
+        </div>
+        <div class="program-body">
+          <div class="program-type">দাওয়াহ কার্যক্রম</div>
+          <h3>হালাকাহ ও দরস</h3>
+          <p>মসজিদ-ভিত্তিক সাপ্তাহিক হালাকাহ ও দরসের আয়োজন করা হয়, যেখানে কোরআনের সহজ বাংলা তাফসির দেওয়া হয়।</p>
+          <a href="programs.html" class="program-btn">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <div class="program-img" style="background: linear-gradient(135deg, var(--navy), var(--navy-dark));">
+          <div class="program-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
+          </div>
+          <div class="program-badge">অনলাইন কার্যক্রম</div>
+        </div>
+        <div class="program-body">
+          <div class="program-type">অনলাইন কার্যক্রম</div>
+          <h3>অনলাইন কোরআন ক্লাস</h3>
+          <p>ঘরে বসেই কোরআন শিক্ষা নিন। আমাদের অনলাইন প্ল্যাটফর্মে অভিজ্ঞ শিক্ষকদের তত্ত্বাবধানে শিখুন।</p>
+          <a href="programs.html" class="program-btn">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <div class="program-img" style="background: linear-gradient(135deg, var(--navy-light), var(--navy));">
+          <div class="program-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+          </div>
+          <div class="program-badge">শিক্ষা কার্যক্রম</div>
+        </div>
+        <div class="program-body">
+          <div class="program-type">শিক্ষা কার্যক্রম</div>
+          <h3>হিফজুল কোরআন প্রোগ্রাম</h3>
+          <p>পবিত্র কোরআন মুখস্থ করার জন্য বিশেষ হিফজ প্রোগ্রাম। অভিজ্ঞ হাফেজদের তত্ত্বাবধানে নিয়মিত ক্লাস।</p>
+          <a href="programs.html" class="program-btn">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <div class="program-img" style="background: linear-gradient(135deg, var(--green-dark), var(--navy));">
+          <div class="program-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <div class="program-badge">সেবা কার্যক্রম</div>
+        </div>
+        <div class="program-body">
+          <div class="program-type">সেবামূলক কার্যক্রম</div>
+          <h3>সমাজসেবা কার্যক্রম</h3>
+          <p>দরিদ্র ও অসহায় মানুষদের সাহায্যে আমাদের সমাজসেবা কার্যক্রম। খাদ্য বিতরণ ও আর্থিক সহায়তা প্রদান।</p>
+          <a href="programs.html" class="program-btn">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <!-- Duplicated cards for seamless loop -->
+      <div class="program-card">
+        <div class="program-img green-bg">
+          <div class="program-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H6V4h2v8l2.5-1.5L13 12V4h5v16z"/></svg>
+          </div>
+          <div class="program-badge">নিয়মিত কার্যক্রম</div>
+        </div>
+        <div class="program-body">
+          <div class="program-type">ইসলামি কার্যক্রম</div>
+          <h3>তাফসীরুল কোরআন মাহফিল</h3>
+          <p>পবিত্র কোরআনের তাফসির ও ব্যাখ্যামূলক মাহফিলের আয়োজন করা হয়, যেখানে বিশিষ্ট আলেম-উলামা অংশগ্রহণ করেন।</p>
+          <a href="programs.html" class="program-btn">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <div class="program-img gold-bg">
+          <div class="program-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></svg>
+          </div>
+          <div class="program-badge">বার্ষিক কার্যক্রম</div>
+        </div>
+        <div class="program-body">
+          <div class="program-type">শিক্ষামূলক কার্যক্রম</div>
+          <h3>রমাদানে কোরআন প্রশিক্ষণ</h3>
+          <p>পবিত্র রমাদান মাসে বিশেষ কোরআন প্রশিক্ষণ কার্যক্রম পরিচালিত হয়। সহিহ তিলাওয়াত ও তাজবিদ শিক্ষা।</p>
+          <a href="programs.html" class="program-btn">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <div class="program-img" style="background: linear-gradient(135deg, var(--green), var(--green-dark));">
+          <div class="program-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <div class="program-badge">বিশেষ কার্যক্রম</div>
+        </div>
+        <div class="program-body">
+          <div class="program-type">দাওয়াহ কার্যক্রম</div>
+          <h3>হালাকাহ ও দরস</h3>
+          <p>মসজিদ-ভিত্তিক সাপ্তাহিক হালাকাহ ও দরসের আয়োজন করা হয়, যেখানে কোরআনের সহজ বাংলা তাফসির দেওয়া হয়।</p>
+          <a href="programs.html" class="program-btn">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <div class="program-img" style="background: linear-gradient(135deg, var(--navy), var(--navy-dark));">
+          <div class="program-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
+          </div>
+          <div class="program-badge">অনলাইন কার্যক্রম</div>
+        </div>
+        <div class="program-body">
+          <div class="program-type">অনলাইন কার্যক্রম</div>
+          <h3>অনলাইন কোরআন ক্লাস</h3>
+          <p>ঘরে বসেই কোরআন শিক্ষা নিন। আমাদের অনলাইন প্ল্যাটফর্মে অভিজ্ঞ শিক্ষকদের তত্ত্বাবধানে শিখুন।</p>
+          <a href="programs.html" class="program-btn">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <div class="program-img" style="background: linear-gradient(135deg, var(--navy-light), var(--navy));">
+          <div class="program-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+          </div>
+          <div class="program-badge">শিক্ষা কার্যক্রম</div>
+        </div>
+        <div class="program-body">
+          <div class="program-type">শিক্ষা কার্যক্রম</div>
+          <h3>হিফজুল কোরআন প্রোগ্রাম</h3>
+          <p>পবিত্র কোরআন মুখস্থ করার জন্য বিশেষ হিফজ প্রোগ্রাম। অভিজ্ঞ হাফেজদের তত্ত্বাবধানে নিয়মিত ক্লাস।</p>
+          <a href="programs.html" class="program-btn">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <div class="program-img" style="background: linear-gradient(135deg, var(--green-dark), var(--navy));">
+          <div class="program-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <div class="program-badge">সেবা কার্যক্রম</div>
+        </div>
+        <div class="program-body">
+          <div class="program-type">সেবামূলক কার্যক্রম</div>
+          <h3>সমাজসেবা কার্যক্রম</h3>
+          <p>দরিদ্র ও অসহায় মানুষদের সাহায্যে আমাদের সমাজসেবা কার্যক্রম। খাদ্য বিতরণ ও আর্থিক সহায়তা প্রদান।</p>
+          <a href="programs.html" class="program-btn">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="section-inner">
+    <div class="programs-more">
+      <a href="#" class="btn-green">কার্যক্রমসমূহ &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- FUNDS -->
+<section class="funds-section" id="funds">
+  <div class="section-inner">
+    <h2 class="section-title">অনুদান তহবিলসমূহ</h2>
+    <p class="section-sub">চলুন একসাথে পরিবর্তন আনি</p>
+    <div class="funds-grid">
+
+      <div class="fund-card">
+        <div class="fund-img green-bg">
+          <div class="fund-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H6V4h2v8l2.5-1.5L13 12V4h5v16z"/></svg>
+          </div>
+        </div>
+        <div class="fund-body">
+          <h3>তাফসীর মাহফিল তহবিল</h3>
+          <p>তাফসীরুল কোরআন মাহফিল আয়োজন ও পরিচালনার জন্য এই তহবিলে অবদান রাখুন। আপনার দানে আরও বড় মাহফিল আয়োজন সম্ভব হবে।</p>
+          <a href="#donate-section" class="btn-fund">দান করুন</a>
+        </div>
+      </div>
+
+      <div class="fund-card">
+        <div class="fund-img blue-bg">
+          <div class="fund-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></svg>
+          </div>
+        </div>
+        <div class="fund-body">
+          <h3>রমাদান প্রশিক্ষণ তহবিল</h3>
+          <p>রমাদান মাসের বিশেষ কোরআন প্রশিক্ষণ কার্যক্রম পরিচালনার জন্য এই তহবিলে সহায়তা করুন। প্রশিক্ষণার্থীদের উপকরণ ও সুবিধা নিশ্চিত করুন।</p>
+          <a href="#donate-section" class="btn-fund">দান করুন</a>
+        </div>
+      </div>
+
+      <div class="fund-card">
+        <div class="fund-img gold-bg">
+          <div class="fund-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+          </div>
+        </div>
+        <div class="fund-body">
+          <h3>সাদাকাহ জারিয়াহ তহবিল</h3>
+          <p>সাদাকাহ জারিয়াহ মানে যে দানের উপকারিতা শুধু এককালীন নয়, বরং চলমান ও দীর্ঘস্থায়ী থাকে। কোরআন শিক্ষায় বিনিয়োগ করুন।</p>
+          <a href="#donate-section" class="btn-fund">দান করুন</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="funds-more">
+      <a href="#" class="btn-green">তহবিলসমূহ &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom: 30px;">
+      <span class="video-label">ভিডিও</span>
+      <h2 class="section-title" style="margin-top: 8px;">আমাদের কার্যক্রম সম্পর্কে ভিডিও</h2>
+    </div>
+    <div class="video-wrapper">
+      <div class="video-thumbnail-text">
+        <h3>আঞ্জুমানে খেদমতে কোরআনের<br>যে কার্যক্রম সম্পর্কে<br>আপনি হয়তো জানেন না</h3>
+        <div class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="section-inner">
+    <h2 class="section-title">ছবিসমূহ</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item g1"><span class="gallery-placeholder">ছবি ১</span></div>
+      <div class="gallery-item g2"><span class="gallery-placeholder">ছবি ২</span></div>
+      <div class="gallery-item g3"><span class="gallery-placeholder">ছবি ৩</span></div>
+      <div class="gallery-item g4"><span class="gallery-placeholder">ছবি ৪</span></div>
+      <div class="gallery-item g5"><span class="gallery-placeholder">ছবি ৫</span></div>
+      <div class="gallery-item g6"><span class="gallery-placeholder">ছবি ৬</span></div>
+    </div>
+    <div class="gallery-more">
+      <a href="#" class="btn-green-outline">আরও দেখুন &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join-section" id="join">
+  <div class="section-inner">
+    <h2 class="join-title">আমাদের সাথে যুক্ত হোন</h2>
+    <p class="join-sub">নিচের যে কোনো পন্থায় আমাদের সাথে যুক্ত হয়ে আত্মার সেবায় ভূমিকা রাখতে পারেন।</p>
+    <div class="join-grid">
+      <div class="join-card-big">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <h3>নিয়মিত দাতা</h3>
+      </div>
+      <div class="join-row">
+        <div class="join-card join-blue">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+          </div>
+          <h3>আজীবন ও দাতা সদস্য</h3>
+        </div>
+        <div class="join-card join-gold">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <h3>স্বেচ্ছাসেবক</h3>
+        </div>
+        <div class="join-card join-purple">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+          </div>
+          <h3>ক্যারিয়ার</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter-section">
+  <div class="newsletter-inner">
+    <h2>নিয়মিত নিউজলেটার পেতে সাবস্ক্রাইব করুন</h2>
+    <div class="newsletter-form">
+      <input type="email" placeholder="ইমেইল লিখুন">
+      <button>সাবস্ক্রাইব</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="name"><img src="logo.jpg" style="height:50px;"></div>
+      <div class="name">আঞ্জুমানে খেদমতে কোরআন</div>
+      <p>এই প্রতিষ্ঠান ইসলামের শিক্ষা, মুসলিম সংস্কৃতি ও ধর্মীয় মূল্যবোধ বিকাশে, পবিত্র কোরআনের সঠিক শিক্ষা প্রচারের লক্ষ্যে আঞ্জুমানে খেদমতে কোরআন প্রতিষ্ঠিত ও পরিচালিত হচ্ছে।<br><br>ঠিকানাঃ কুদরত উল্লাহ জামে মসজিদ, বন্দরবাজার পয়েন্ট, সিলেট</p>
+    </div>
+    <div>
+      <h4>মেনু</h4>
+      <ul>
+        <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+        <li><a href="programs.html">কার্যক্রমসমূহ</a></li>
+        <li><a href="#gallery">গ্যালারি</a></li>
+        <li><a href="#">নোটিশ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>যুক্ত হোন</h4>
+      <ul>
+        <li><a href="#">নিয়মিত দাতা</a></li>
+        <li><a href="#">সদস্য</a></li>
+        <li><a href="#">আজীবন ও দাতা সদস্য</a></li>
+        <li><a href="#">স্বেচ্ছাসেবক</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>অন্যান্য</h4>
+      <ul>
+        <li><a href="#">যোগাযোগ</a></li>
+        <li><a href="#">গোপনীয়তা নীতি</a></li>
+        <li><a href="#">পরিচালক পরিষদ</a></li>
+        <li><a href="#">বার্ষিক রিপোর্ট</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; ২০২৬ আঞ্জুমানে খেদমতে কোরআন। সর্বস্বত্ব সংরক্ষিত।</span>
+    <span>কুদরত উল্লাহ জামে মসজিদ, বন্দরবাজার পয়েন্ট, সিলেট</span>
+  </div>
+</footer>
+
+<!-- CHAT BTN -->
+<button class="chat-btn" title="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg>
+</button>
+
+<script>
+  // ─── Hero Slideshow ───
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.slider-dot');
+  const totalSlides = slides.length;
+
+  function sliderGoto(index) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = index;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }
+
+  function sliderMove(direction) {
+    const newIndex = (currentSlide + direction + totalSlides) % totalSlides;
+    sliderGoto(newIndex);
+  }
+
+  function nextSlide() {
+    sliderMove(1);
+  }
+
+  let heroInterval = setInterval(nextSlide, 5000);
+
+  // Pause on hover
+  const heroSection = document.querySelector('.hero-slider');
+  if (heroSection) {
+    heroSection.addEventListener('mouseenter', () => clearInterval(heroInterval));
+    heroSection.addEventListener('mouseleave', () => {
+      heroInterval = setInterval(nextSlide, 5000);
+    });
+  }
+
+  // ─── Mobile Drawer ───
+  function openDrawer() {
+    document.getElementById('drawer').classList.add('open');
+    document.getElementById('overlay').classList.add('open');
+  }
+  function closeDrawer() {
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  // Scroll-aware navbar
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) {
+      nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.12)';
+    } else {
+      nav.style.boxShadow = '0 2px 12px rgba(0,0,0,0.08)';
+    }
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        e.preventDefault();
+        const el = document.querySelector(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>

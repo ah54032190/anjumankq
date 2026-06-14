@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মেধাবী কার্যক্রম | আঞ্জুমানে খেদমতে কোরআন</title>
+<link href="https://fonts.googleapis.com/css2?family=SolaimanLipi:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d2340;
+    --navy-dark: #08172b;
+    --navy-light: #234b76;
+    --green: #1f7e5a;
+    --green-dark: #145a3f;
+    --green-light: #71b594;
+    --gold-light: #a5d1b9;
+    --gold-bg: #eef3fb;
+    --white: #ffffff;
+    --off-white: #f2f7fc;
+    --text-dark: #071a2f;
+    --text-gray: #64798f;
+    --border: rgba(15,35,60,0.12);
+    --mint: #e8f5ef;
+    --sage: #c8e6d9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'SolaimanLipi', sans-serif; color: var(--text-dark); background: var(--off-white); }
+  a { text-decoration: none; }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    background: rgba(255,255,255,0.98);
+    box-shadow: 0 22px 50px rgba(15,35,64,0.12);
+    position: sticky; top: 18px; z-index: 999;
+    backdrop-filter: blur(18px);
+    border-radius: 22px; margin: 0 18px;
+  }
+  .navbar .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 12px; color: inherit; }
+  .logo-icon { width: 56px; height: 56px; background: linear-gradient(135deg, var(--navy), var(--green-dark)); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .logo-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+  .logo-text .name { font-family: 'SolaimanLipi', serif; font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+  .logo-text .tagline { font-size: 0.72rem; color: var(--white); }
+  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .nav-links a { color: var(--navy); padding: 8px 14px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; transition: all 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--white); background: var(--green); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .btn-lang, .btn-donate { border-radius: 8px; padding: 8px 16px; font-weight: 600; cursor: pointer; border: 1.5px solid rgba(15,35,64,0.12); }
+  .btn-lang { background: var(--white); color: var(--navy); }
+  .btn-lang:hover { background: var(--green); color: #fff; }
+  .btn-donate { background: var(--navy); color: white; border: none; }
+  .btn-donate:hover { background: var(--green-dark); }
+  .hamburger { display: none; border: 1.5px solid #ddd; background: none; padding: 6px 10px; border-radius: 6px; font-size: 1.2rem; cursor: pointer; }
+  .page-banner { background: linear-gradient(135deg, var(--navy-dark), var(--navy)); padding: 90px 20px; color: #fff; text-align: center; position: relative; overflow: hidden; }
+  .page-banner::before { content: ''; position: absolute; inset: 0; background: url('https://scontent.fdac145-1.fna.fbcdn.net/v/t39.30808-6/481075159_954727863482786_6885628407285016509_n.jpg') center/cover; opacity: 0.08; }
+  .page-banner .banner-content { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+  .page-banner h1 { font-family: 'SolaimanLipi', serif; font-size: clamp(2.8rem, 4.2vw, 4.6rem); margin-bottom: 16px; }
+  .page-banner p { color: rgba(255,255,255,0.85); font-size: 1.05rem; max-width: 700px; margin: 0 auto; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  section { padding: 80px 20px; }
+  .section-title { font-family: 'SolaimanLipi', serif; font-size: 2.2rem; font-weight: 700; text-align: center; margin-bottom: 12px; }
+  .section-sub { text-align: center; color: var(--text-gray); font-size: 1rem; margin-bottom: 50px; }
+
+  /* ── HERO BANNER ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, #0e3a20 60%, var(--green-dark) 100%);
+    padding: 100px 20px 80px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(31,126,90,0.3) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13,35,64,0.5) 0%, transparent 70%);
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 2; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; font-size: 0.85rem; color: rgba(255,255,255,0.65); }
+  .breadcrumb a { color: rgba(255,255,255,0.65); transition: color 0.2s; }
+  .breadcrumb a:hover { color: #fff; }
+  .breadcrumb span { color: rgba(255,255,255,0.4); }
+  .badge-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px; padding: 6px 16px;
+    font-size: 0.82rem; color: rgba(255,255,255,0.9);
+    margin-bottom: 20px; backdrop-filter: blur(10px);
+  }
+  .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+  .hero h1 { font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+  .hero h1 em { font-style: normal; color: #86efac; }
+  .hero-desc { font-size: 1.1rem; color: rgba(255,255,255,0.82); max-width: 660px; line-height: 1.8; margin-bottom: 36px; }
+  .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 2.2rem; font-weight: 800; color: #86efac; line-height: 1; }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.65); margin-top: 4px; }
+  .hero-icon { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 10rem; opacity: 0.08; line-height: 1; }
+
+  /* ── MAIN CONTENT ── */
+  .page-body { max-width: 1200px; margin: 0 auto; padding: 70px 20px; }
+
+  /* Overview section */
+  .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 90px; }
+  .overview-visual {
+    position: relative;
+    border-radius: 20px; overflow: hidden;
+    background: linear-gradient(135deg, var(--mint), var(--sage));
+    height: 400px; display: flex; align-items: center; justify-content: center;
+  }
+  .overview-visual .big-emoji { font-size: 8rem; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1)); animation: float 4s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+  .overview-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 70%, rgba(31,126,90,0.15), transparent 60%);
+  }
+  .deco-ring {
+    position: absolute; border-radius: 50%;
+    border: 2px dashed rgba(31,126,90,0.25);
+  }
+  .deco-ring:nth-child(1) { width: 200px; height: 200px; top: 20px; left: 20px; }
+  .deco-ring:nth-child(2) { width: 100px; height: 100px; bottom: 40px; right: 30px; border-style: solid; opacity: 0.4; }
+  .overview-text .section-kicker { font-size: 0.82rem; font-weight: 700; color: var(--green); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+  .overview-text h2 { font-size: 2rem; font-weight: 800; margin-bottom: 18px; line-height: 1.3; }
+  .overview-text p { color: #4d657c; line-height: 1.85; font-size: 1rem; margin-bottom: 14px; }
+  .green-line { display: block; width: 50px; height: 4px; background: var(--green); border-radius: 99px; margin-bottom: 20px; }
+
+  /* Goals */
+  .goals-section { margin-bottom: 90px; }
+  .goals-section h2 { font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 10px; }
+  .goals-sub { text-align: center; color: var(--text-gray); margin-bottom: 50px; }
+  .goals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .goal-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px 28px;
+    border-top: 4px solid transparent;
+    box-shadow: 0 4px 20px rgba(15,35,64,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .goal-card::after {
+    content: '';
+    position: absolute; bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(31,126,90,0.06), transparent);
+    transform: translate(20px, 20px);
+  }
+  .goal-card:nth-child(1) { border-top-color: #4ade80; }
+  .goal-card:nth-child(2) { border-top-color: #60a5fa; }
+  .goal-card:nth-child(3) { border-top-color: #f472b6; }
+  .goal-card:nth-child(4) { border-top-color: #fb923c; }
+  .goal-card:nth-child(5) { border-top-color: #a78bfa; }
+  .goal-card:nth-child(6) { border-top-color: #34d399; }
+  .goal-card:hover { transform: translateY(-6px); box-shadow: 0 14px 36px rgba(15,35,64,0.13); }
+  .goal-icon { font-size: 2.2rem; margin-bottom: 16px; display: block; }
+  .goal-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+  .goal-card p { font-size: 0.9rem; color: #5a7290; line-height: 1.7; }
+
+  /* Process */
+  .process-section { background: var(--navy-dark); border-radius: 28px; padding: 60px 50px; margin-bottom: 90px; color: #fff; }
+  .process-section h2 { font-size: 1.9rem; font-weight: 800; text-align: center; margin-bottom: 10px; }
+  .process-sub { text-align: center; color: rgba(255,255,255,0.65); margin-bottom: 50px; }
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; position: relative; }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 32px; left: 10%; right: 10%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(134,239,172,0.4), rgba(134,239,172,0.4), transparent);
+  }
+  .step { text-align: center; position: relative; }
+  .step-num {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), #4ade80);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; font-weight: 800; margin: 0 auto 16px;
+    box-shadow: 0 0 0 8px rgba(134,239,172,0.1);
+  }
+  .step h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: #fff; }
+  .step p { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+  /* Benefits */
+  .benefits-section { margin-bottom: 90px; }
+  .benefits-section h2 { font-size: 2rem; font-weight: 800; margin-bottom: 10px; text-align: center; }
+  .benefits-sub { text-align: center; color: var(--text-gray); margin-bottom: 50px; }
+  .benefits-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .benefit-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: #fff;
+    border-radius: 14px; padding: 22px 24px;
+    box-shadow: 0 2px 12px rgba(15,35,64,0.06);
+    transition: box-shadow 0.2s;
+  }
+  .benefit-item:hover { box-shadow: 0 6px 24px rgba(15,35,64,0.12); }
+  .benefit-check {
+    width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+    background: var(--mint);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .benefit-item h4 { font-size: 0.98rem; font-weight: 700; margin-bottom: 4px; }
+  .benefit-item p { font-size: 0.88rem; color: #5a7290; line-height: 1.6; }
+
+  /* Quote */
+  .quote-box {
+    background: linear-gradient(135deg, var(--mint), #fff);
+    border-left: 5px solid var(--green);
+    border-radius: 0 16px 16px 0;
+    padding: 36px 40px;
+    margin-bottom: 90px;
+    position: relative;
+  }
+  .quote-box::before { content: '"'; position: absolute; top: -10px; left: 20px; font-size: 8rem; color: rgba(31,126,90,0.1); line-height: 1; font-family: Georgia, serif; }
+  .quote-text { font-size: 1.2rem; line-height: 1.8; color: var(--navy); font-weight: 600; position: relative; z-index: 1; }
+  .quote-src { margin-top: 12px; font-size: 0.85rem; color: var(--green); font-weight: 700; }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, var(--navy), var(--green-dark));
+    border-radius: 24px; padding: 60px 40px;
+    text-align: center; color: #fff;
+  }
+  .cta-section h2 { font-size: 2rem; margin-bottom: 14px; }
+  .cta-section p { color: rgba(255,255,255,0.85); margin-bottom: 30px; font-size: 1rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-white { background: #fff; color: var(--navy); padding: 14px 30px; border-radius: 999px; font-weight: 700; font-family: 'SolaimanLipi', sans-serif; font-size: 1rem; transition: transform 0.2s; display: inline-block; }
+  .btn-white:hover { transform: translateY(-2px); }
+  .btn-outline-white { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.5); padding: 13px 30px; border-radius: 999px; font-weight: 700; font-family: 'SolaimanLipi', sans-serif; font-size: 1rem; transition: all 0.2s; display: inline-block; }
+  .btn-outline-white:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+
+  /* Footer */
+  footer { background: var(--navy-dark); color: rgba(255,255,255,0.9); padding: 60px 20px 20px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .footer-brand .name { font-size: 1.2rem; font-weight: 700; color: white; margin-bottom: 12px; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.65); }
+  footer h4 { font-size: 0.9rem; color: white; font-weight: 700; margin-bottom: 16px; }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 10px; }
+  footer ul li a { color: rgba(255,255,255,0.7); font-size: 0.85rem; transition: color 0.2s; }
+  footer ul li a:hover { color: var(--gold-light); }
+  .footer-bottom { max-width: 1200px; margin: 20px auto 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: rgba(255,255,255,0.4); flex-wrap: wrap; gap: 8px; }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .nav-links, .btn-lang { display: none; }
+    .hamburger { display: block; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .goals-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .benefits-list { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 2.2rem; }
+    .hero-stats { gap: 20px; }
+    .process-section { padding: 40px 24px; }
+  }
+  @media (max-width: 600px) {
+    .goals-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div style="padding-top:18px;">
+<nav class="navbar" id="navbar">
+  <div class="inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><img src="logo.jpg" alt="লোগো"></div>
+      <div class="logo-text"><div class="name">আঞ্জুমানে খেদমতে কোরআন</div><div class="tagline">কোরআনের সেবায় — আলোর পথে</div></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">হোম</a></li>
+      <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+      <li><a href="programs.html" class="active">কার্যক্রমসমূহ</a></li>
+      <li><a href="gallery.html">গ্যালারি</a></li>
+      <li><a href="index.html#join">আমাদের সাথে যুক্ত হোন</a></li>
+      <li><a href="contact.html">যোগাযোগ</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-lang">বাং</button>
+      <button class="btn-donate" onclick="window.location.href='index.html#donate-section'">দান করুন</button>
+      <button class="hamburger" onclick="openDrawer()">&#9776;</button>
+    </div>
+  </div>
+</nav>
+<div class="drawer-overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="mobile-drawer" id="drawer">
+  <div class="drawer-header">
+    <div><div class="name">আঞ্জুমানে খেদমতে কোরআন</div><div class="sub">কোরআনের সেবায় — আলোর পথে</div></div>
+    <button class="close-btn" onclick="closeDrawer()">&times;</button>
+  </div>
+  <ul class="drawer-links">
+    <li><a href="index.html" onclick="closeDrawer()">হোম</a></li>
+    <li><a href="about.html" onclick="closeDrawer()">আমাদের সম্পর্কে</a></li>
+    <li><a href="programs.html" onclick="closeDrawer()">কার্যক্রমসমূহ</a></li>
+    <li><a href="gallery.html" onclick="closeDrawer()">গ্যালারি</a></li>
+    <li><a href="join.html" onclick="closeDrawer()">আমাদের সাথে যুক্ত হোন</a></li>
+    <li><a href="contact.html" onclick="closeDrawer()">যোগাযোগ</a></li>
+  </ul>
+</div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">হোম</a>
+      <span>›</span>
+      <a href="programs.html">কার্যক্রমসমূহ</a>
+      <span>›</span>
+      <span style="color:rgba(255,255,255,0.9)">মেধাবী কার্যক্রম</span>
+    </div>
+    <div class="badge-pill">
+      <span class="badge-dot"></span>
+      নিয়মিত চলমান কার্যক্রম
+    </div>
+    <h1>মেধাবী <em>কার্যক্রম</em></h1>
+    <p class="hero-desc">
+      সৎ, দক্ষ ও মানবিক মূল্যবোধসম্পন্ন একটি প্রজন্ম গড়ে তোলার লক্ষ্যে আঞ্জুমানে খেদমতে কোরআনের মেধাবী কার্যক্রম — যেখানে জ্ঞান, আদর্শ ও কর্মনিষ্ঠার সমন্বয়ে গড়া হয় আগামীর নেতৃত্ব।
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">৫০০+</div>
+        <div class="stat-label">উপকারভোগী শিক্ষার্থী</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">১২+</div>
+        <div class="stat-label">বছরের অভিজ্ঞতা</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">৮০%</div>
+        <div class="stat-label">উচ্চশিক্ষায় সফলতা</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-icon">🎓</div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="page-body">
+
+  <!-- OVERVIEW -->
+  <div class="overview-grid reveal">
+    <div class="overview-visual">
+      <div class="deco-ring"></div>
+      <div class="deco-ring"></div>
+      <span class="big-emoji">🎓</span>
+    </div>
+    <div class="overview-text">
+      <span class="section-kicker">কার্যক্রমের পটভূমি</span>
+      <span class="green-line"></span>
+      <h2>কেন এই কার্যক্রম?</h2>
+      <p>
+        সমাজের সুবিধাবঞ্চিত মেধাবী শিক্ষার্থীরা অনেক সময় অর্থাভাবে উচ্চশিক্ষার স্বপ্ন পূরণ করতে পারে না। আঞ্জুমানে খেদমতে কোরআন সেই শিক্ষার্থীদের পাশে দাঁড়িয়ে তাদের সম্ভাবনাকে বাস্তবে রূপ দিতে প্রতিশ্রুতিবদ্ধ।
+      </p>
+      <p>
+        এই কার্যক্রমের মাধ্যমে শুধু আর্থিক সহায়তা নয়, মানবিক মূল্যবোধ, নৈতিক শিক্ষা ও ইসলামী আদর্শের ভিত্তিতে একটি সুদৃঢ় প্রজন্ম গড়ে তোলা হয় — যারা দেশ ও সমাজের জন্য অবদান রাখতে সক্ষম।
+      </p>
+      <p>
+        দক্ষ, সৎ ও পরিশ্রমী শিক্ষার্থীদের বৃত্তি, মেন্টরশিপ ও দক্ষতা উন্নয়নের সুযোগ প্রদানের মাধ্যমে আমরা তাদের একটি আলোকিত ভবিষ্যতের দিকে এগিয়ে নিয়ে যাই।
+      </p>
+    </div>
+  </div>
+
+  <!-- GOALS -->
+  <div class="goals-section reveal">
+    <h2>কার্যক্রমের লক্ষ্যসমূহ</h2>
+    <p class="goals-sub">প্রতিটি লক্ষ্য একটি সুন্দর ভবিষ্যতের ভিত্তি রচনা করে</p>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <span class="goal-icon">📚</span>
+        <h3>শিক্ষার সুযোগ সম্প্রসারণ</h3>
+        <p>অর্থাভাবে যেন কোনো মেধাবী শিক্ষার্থীর পড়াশোনা থেমে না যায়, সেজন্য বৃত্তি ও শিক্ষা উপকরণ সহায়তা প্রদান করা হয়।</p>
+      </div>
+      <div class="goal-card">
+        <span class="goal-icon">🕌</span>
+        <h3>ইসলামী মূল্যবোধ চর্চা</h3>
+        <p>শিক্ষার পাশাপাশি ইসলামের আদর্শ, নৈতিকতা ও মানবিক মূল্যবোধ সম্পর্কে সচেতনতা তৈরি করা হয়।</p>
+      </div>
+      <div class="goal-card">
+        <span class="goal-icon">🤝</span>
+        <h3>মেন্টরশিপ ও গাইডেন্স</h3>
+        <p>অভিজ্ঞ শিক্ষাবিদ ও পেশাদারদের মাধ্যমে শিক্ষার্থীদের ক্যারিয়ার গড়তে দিকনির্দেশনা প্রদান করা হয়।</p>
+      </div>
+      <div class="goal-card">
+        <span class="goal-icon">💼</span>
+        <h3>দক্ষতা উন্নয়ন</h3>
+        <p>কারিগরি প্রশিক্ষণ, কম্পিউটার শিক্ষা ও ভাষা দক্ষতা উন্নয়নের মাধ্যমে ভবিষ্যৎ কর্মজীবনের প্রস্তুতি নেওয়া হয়।</p>
+      </div>
+      <div class="goal-card">
+        <span class="goal-icon">🌐</span>
+        <h3>নেটওয়ার্কিং সুযোগ</h3>
+        <p>শিক্ষার্থীদের মধ্যে পারস্পরিক যোগাযোগ ও সহযোগিতার সংস্কৃতি গড়ে তোলার লক্ষ্যে বিভিন্ন অনুষ্ঠান আয়োজন করা হয়।</p>
+      </div>
+      <div class="goal-card">
+        <span class="goal-icon">🌱</span>
+        <h3>সমাজ পরিবর্তনে নেতৃত্ব</h3>
+        <p>ভবিষ্যতে এই শিক্ষার্থীরা যেন তাদের অর্জিত জ্ঞান ও দক্ষতা দিয়ে সমাজের উন্নয়নে ভূমিকা রাখতে পারে।</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  <div class="process-section reveal">
+    <h2>কার্যক্রমের ধাপসমূহ</h2>
+    <p class="process-sub">একটি সুশৃঙ্খল প্রক্রিয়ায় সেরা মেধাবীদের বাছাই ও সহায়তা প্রদান</p>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">১</div>
+        <h4>আবেদন গ্রহণ</h4>
+        <p>নির্ধারিত ফর্মের মাধ্যমে শিক্ষার্থীরা আবেদন জমা দেয়</p>
+      </div>
+      <div class="step">
+        <div class="step-num">২</div>
+        <h4>যাচাই-বাছাই</h4>
+        <p>একাডেমিক ফলাফল, পারিবারিক অবস্থা ও মানসিক দৃঢ়তা যাচাই</p>
+      </div>
+      <div class="step">
+        <div class="step-num">৩</div>
+        <h4>প্রশিক্ষণ ও ওরিয়েন্টেশন</h4>
+        <p>বাছাইকৃতদের মানবিক ও পেশাগত দক্ষতা উন্নয়নের প্রশিক্ষণ</p>
+      </div>
+      <div class="step">
+        <div class="step-num">৪</div>
+        <h4>বৃত্তি প্রদান ও অনুসরণ</h4>
+        <p>নিয়মিত বৃত্তি প্রদান এবং অগ্রগতি পর্যবেক্ষণ</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BENEFITS -->
+  <div class="benefits-section reveal">
+    <h2>কী কী সুবিধা পাওয়া যায়?</h2>
+    <p class="benefits-sub">মেধাবী কার্যক্রমের আওতায় প্রদত্ত বিভিন্ন সহায়তা</p>
+    <div class="benefits-list">
+      <div class="benefit-item">
+        <div class="benefit-check">💵</div>
+        <div>
+          <h4>মাসিক শিক্ষা বৃত্তি</h4>
+          <p>মেধাবী ও অসচ্ছল শিক্ষার্থীদের নিয়মিত মাসিক বৃত্তি প্রদান করা হয়, যা তাদের পড়াশোনার খরচ মেটাতে সাহায্য করে।</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-check">📗</div>
+        <div>
+          <h4>পাঠ্যপুস্তক ও উপকরণ</h4>
+          <p>প্রতি শিক্ষাবর্ষে প্রয়োজনীয় বই, খাতা ও শিক্ষা উপকরণ বিনামূল্যে বিতরণ করা হয়।</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-check">🏫</div>
+        <div>
+          <h4>কোচিং ও টিউটরিং</h4>
+          <p>দুর্বল বিষয়গুলোতে দক্ষ শিক্ষকদের মাধ্যমে বিশেষ কোচিংয়ের ব্যবস্থা করা হয়।</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-check">💻</div>
+        <div>
+          <h4>ডিজিটাল দক্ষতা প্রশিক্ষণ</h4>
+          <p>কম্পিউটার, ইন্টারনেট ও আধুনিক প্রযুক্তি ব্যবহারের উপর হাতে-কলমে প্রশিক্ষণ দেওয়া হয়।</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-check">🎯</div>
+        <div>
+          <h4>ক্যারিয়ার কাউন্সেলিং</h4>
+          <p>পেশাদার কাউন্সেলরদের মাধ্যমে ভবিষ্যৎ ক্যারিয়ার পরিকল্পনা ও সঠিক পথ নির্বাচনে সাহায্য করা হয়।</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-check">🌟</div>
+        <div>
+          <h4>পুরস্কার ও স্বীকৃতি</h4>
+          <p>বিশেষ মেধাবী ও অগ্রগামী শিক্ষার্থীদের বার্ষিক অনুষ্ঠানে পুরস্কৃত ও সম্মানিত করা হয়।</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="quote-box reveal">
+    <p class="quote-text">
+      "যে ব্যক্তি জ্ঞান অর্জনের পথে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।"
+    </p>
+    <p class="quote-src">— সহীহ মুসলিম (হাদিস নং: ২৬৯৯)</p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section reveal">
+    <h2>একজন মেধাবীর স্বপ্ন পূরণে সহায়তা করুন</h2>
+    <p>আপনার ছোট্ট একটি অবদান একটি পরিবারের ভাগ্য পরিবর্তন করতে পারে। আজই যুক্ত হোন আমাদের এই মহৎ উদ্যোগে।</p>
+    <div class="cta-btns">
+      <a href="index.html#donate-section" class="btn-white">দান করুন</a>
+      <a href="programs.html" class="btn-outline-white">সকল কার্যক্রম দেখুন</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="name">আঞ্জুমানে খেদমতে কোরআন</div>
+      <p>ইসলামের শিক্ষা, মুসলিম সংস্কৃতি ও ধর্মীয় মূল্যবোধ বিকাশে, পবিত্র কোরআনের সঠিক শিক্ষা প্রচারের লক্ষ্যে প্রতিষ্ঠিত।<br><br>ঠিকানা: কুদরত উল্লাহ জামে মসজিদ, বন্দরবাজার পয়েন্ট, সিলেট</p>
+    </div>
+    <div>
+      <h4>মেনু</h4>
+      <ul>
+        <li><a href="index.html">হোম</a></li>
+        <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+        <li><a href="programs.html">কার্যক্রমসমূহ</a></li>
+        <li><a href="#">গ্যালারি</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>যুক্ত হোন</h4>
+      <ul>
+        <li><a href="#">নিয়মিত দাতা</a></li>
+        <li><a href="#">সদস্য</a></li>
+        <li><a href="#">স্বেচ্ছাসেবক</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>অন্যান্য</h4>
+      <ul>
+        <li><a href="#">যোগাযোগ</a></li>
+        <li><a href="#">গোপনীয়তা নীতি</a></li>
+        <li><a href="#">বার্ষিক রিপোর্ট</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© ২০২৬ আঞ্জুমানে খেদমতে কোরআন। সর্বস্বত্ব সংরক্ষিত।</span>
+    <span>কুদরত উল্লাহ জামে মসজিদ, বন্দরবাজার পয়েন্ট, সিলেট</span>
+  </div>
+</footer>
+
+<!-- Mobile drawer -->
+<div id="overlay" class="drawer-overlay" onclick="document.getElementById('drawer').classList.remove('open');this.classList.remove('open');"></div>
+<div id="drawer" class="mobile-drawer">
+  <div class="drawer-header">
+    <div>
+      <div class="name">আঞ্জুমানে খেদমতে কোরআন</div>
+    </div>
+    <button onclick="document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open');" style="border:none;background:none;font-size:1.4rem;cursor:pointer;">✕</button>
+  </div>
+  <ul style="list-style:none;">
+    <li><a href="index.html" style="display:block;padding:13px 0;border-bottom:1px solid #f0f0f0;color:#071a2f;font-weight:500;">হোম</a></li>
+    <li><a href="about.html" style="display:block;padding:13px 0;border-bottom:1px solid #f0f0f0;color:#071a2f;font-weight:500;">আমাদের সম্পর্কে</a></li>
+    <li><a href="programs.html" style="display:block;padding:13px 0;border-bottom:1px solid #f0f0f0;color:#1f7e5a;font-weight:700;">কার্যক্রমসমূহ</a></li>
+    <li><a href="#" style="display:block;padding:13px 0;border-bottom:1px solid #f0f0f0;color:#071a2f;font-weight:500;">গ্যালারি</a></li>
+    <li><a href="#" style="display:block;padding:13px 0;color:#071a2f;font-weight:500;">যোগাযোগ</a></li>
+  </ul>
+</div>
+
+<style>
+  .mobile-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; background: white; z-index: 9999; padding: 20px; box-shadow: 4px 0 30px rgba(0,0,0,0.15); transform: translateX(-100%); transition: transform 0.3s; overflow-y: auto; }
+  .mobile-drawer.open { transform: translateX(0); }
+  .drawer-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #eee; margin-bottom: 20px; }
+  .drawer-header .name { font-weight: 700; color: #1f7e5a; font-size: 0.95rem; }
+  .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 9998; display: none; }
+  .drawer-overlay.open { display: block; }
+</style>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

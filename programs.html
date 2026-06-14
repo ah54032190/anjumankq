@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>কার্যক্রমসমূহ | আঞ্জুমানে খেদমতে কোরআন</title>
+<link href="https://fonts.googleapis.com/css2?family=SolaimanLipi:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d2340;
+    --navy-dark: #08172b;
+    --navy-light: #234b76;
+    --green: #1f7e5a;
+    --green-dark: #145a3f;
+    --green-light: #71b594;
+    --gold: #1f7e5a;
+    --gold-light: #a5d1b9;
+    --gold-bg: #eef3fb;
+    --white: #ffffff;
+    --off-white: #f2f7fc;
+    --text-dark: #071a2f;
+    --text-gray: #64798f;
+    --border: rgba(15,35,60,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'SolaimanLipi', sans-serif; color: var(--text-dark); background: var(--off-white); }
+  a { text-decoration: none; }
+  .navbar {
+    background: rgba(255,255,255,0.98);
+    box-shadow: 0 22px 50px rgba(15,35,64,0.12);
+    position: sticky; top: 18px; z-index: 999;
+    transition: all 0.3s; backdrop-filter: blur(18px);
+    border-radius: 22px; margin: 0 18px;
+  }
+  .navbar .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 12px; color: inherit; }
+  .logo-icon { width: 56px; height: 56px; background: linear-gradient(135deg, var(--navy), var(--green-dark)); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .logo-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+  .logo-text .name { font-family: 'SolaimanLipi', serif; font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+  .logo-text .tagline { font-size: 0.72rem; color: var(--white); }
+  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .nav-links a { color: var(--navy); padding: 8px 14px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; transition: all 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--white); background: var(--green); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .btn-lang, .btn-donate { border-radius: 8px; padding: 8px 16px; font-weight: 600; cursor: pointer; border: 1.5px solid rgba(15,35,64,0.12); }
+  .btn-lang { background: var(--white); color: var(--navy); }
+  .btn-lang:hover { background: var(--green); color: #fff; }
+  .btn-donate { background: var(--navy); color: white; border: none; }
+  .btn-donate:hover { background: var(--green-dark); }
+  .hamburger { display: none; border: 1.5px solid #ddd; background: none; padding: 6px 10px; border-radius: 6px; font-size: 1.2rem; cursor: pointer; }
+  .page-banner { background: linear-gradient(135deg, var(--navy-dark), var(--navy)); padding: 90px 20px; color: #fff; text-align: center; position: relative; overflow: hidden; }
+  .page-banner::before { content: ''; position: absolute; inset: 0; background: url('https://scontent.fdac145-1.fna.fbcdn.net/v/t39.30808-6/481075159_954727863482786_6885628407285016509_n.jpg') center/cover; opacity: 0.08; }
+  .page-banner .banner-content { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+  .page-banner h1 { font-family: 'SolaimanLipi', serif; font-size: clamp(2.8rem, 4.2vw, 4.6rem); margin-bottom: 16px; }
+  .page-banner p { color: rgba(255,255,255,0.85); font-size: 1.05rem; max-width: 700px; margin: 0 auto; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  section { padding: 80px 20px; }
+  .section-title { font-family: 'SolaimanLipi', serif; font-size: 2.2rem; font-weight: 700; text-align: center; margin-bottom: 12px; }
+  .section-sub { text-align: center; color: var(--text-gray); font-size: 1rem; margin-bottom: 50px; }
+
+  /* ===== NEW CARD STYLES (matching screenshot) ===== */
+  .program-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 30px;
+  }
+  .program-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(15,35,64,0.09);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+  .program-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 36px rgba(15,35,64,0.15);
+  }
+  .card-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    background: #e2ece8;
+  }
+  .card-image-placeholder {
+    width: 100%;
+    height: 210px;
+    background: linear-gradient(135deg, #c8e6d9, #a5d1b9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+  }
+  .card-body {
+    padding: 22px 24px 26px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .card-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--green-dark);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .card-badge svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-family: 'SolaimanLipi', serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .card-desc {
+    color: #4d657c;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: 20px;
+  }
+  .btn-details {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px 20px;
+    border: 2px solid var(--green);
+    border-radius: 8px;
+    color: var(--green);
+    font-size: 1rem;
+    font-weight: 700;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    font-family: 'SolaimanLipi', sans-serif;
+  }
+  .btn-details:hover {
+    background: var(--green);
+    color: #fff;
+  }
+  /* ===== END NEW CARD STYLES ===== */
+
+  .cta-banner { background: linear-gradient(135deg, var(--navy), var(--green-dark)); border-radius: 24px; padding: 50px 40px; text-align: center; color: #fff; margin-top: 60px; }
+  .cta-banner h2 { margin-bottom: 14px; font-size: 2rem; }
+  .cta-banner p { margin-bottom: 20px; color: rgba(255,255,255,0.9); }
+  .btn-secondary { display: inline-flex; align-items: center; justify-content: center; background: var(--white); color: var(--navy); padding: 14px 28px; border-radius: 999px; font-weight: 700; transition: transform 0.2s; }
+  .btn-secondary:hover { transform: translateY(-2px); }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  footer { background: var(--navy-dark); color: rgba(255,255,255,0.9); padding: 60px 20px 20px; }
+  .footer-brand .name { font-family: 'SolaimanLipi', serif; font-size: 1.2rem; font-weight: 700; color: white; margin-bottom: 12px; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.15; }
+  footer h4 { font-size: 0.9rem; color: white; font-weight: 700; margin-bottom: 16px; }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 10px; }
+  footer ul li a { color: rgba(255,255,255,0.7); font-size: 0.85rem; transition: color 0.2s; }
+  footer ul li a:hover { color: var(--gold-light); }
+  .footer-bottom { max-width: 1200px; margin: 20px auto 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+  .mobile-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; background: white; z-index: 9999; padding: 20px; box-shadow: 4px 0 30px rgba(0,0,0,0.15); transform: translateX(-100%); transition: transform 0.3s; overflow-y: auto; }
+  .mobile-drawer.open { transform: translateX(0); }
+  .drawer-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .drawer-header .name { font-family: 'SolaimanLipi', serif; font-size: 1rem; font-weight: 700; color: var(--green-dark); }
+  .drawer-header .sub { font-size: 0.75rem; color: var(--green-light); }
+  .drawer-links { list-style: none; }
+  .drawer-links li a { display: block; padding: 13px 0; border-bottom: 1px solid #f0f0f0; color: var(--text-dark); text-decoration: none; font-size: 1rem; font-weight: 500; }
+  .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 9998; display: none; }
+  .drawer-overlay.open { display: block; }
+  @media (max-width: 900px) {
+    .nav-links, .nav-right .btn-lang { display: none; }
+    .hamburger { display: block; }
+    .page-banner { padding: 70px 20px; }
+    .program-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 601px) and (max-width: 900px) {
+    .program-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><img src="logo.jpg" alt="লোগো"></div>
+      <div class="logo-text"><div class="name">আঞ্জুমানে খেদমতে কোরআন</div><div class="tagline">কোরআনের সেবায় — আলোর পথে</div></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">হোম</a></li>
+      <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+      <li><a href="programs.html" class="active">কার্যক্রমসমূহ</a></li>
+      <li><a href="gallery.html">গ্যালারি</a></li>
+      <li><a href="join.html">আমাদের সাথে যুক্ত হোন</a></li>
+      <li><a href="contact.html">যোগাযোগ</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-lang">বাং</button>
+      <button class="btn-donate" onclick="window.location.href='index.html#donate-section'">দান করুন</button>
+      <button class="hamburger" onclick="openDrawer()">&#9776;</button>
+    </div>
+  </div>
+</nav>
+<div class="drawer-overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="mobile-drawer" id="drawer">
+  <div class="drawer-header">
+    <div><div class="name">আঞ্জুমানে খেদমতে কোরআন</div><div class="sub">কোরআনের সেবায় — আলোর পথে</div></div>
+    <button class="close-btn" onclick="closeDrawer()">&times;</button>
+  </div>
+  <ul class="drawer-links">
+    <li><a href="index.html" onclick="closeDrawer()">হোম</a></li>
+    <li><a href="about.html" onclick="closeDrawer()">আমাদের সম্পর্কে</a></li>
+    <li><a href="programs.html" onclick="closeDrawer()">কার্যক্রমসমূহ</a></li>
+    <li><a href="gallery.html" onclick="closeDrawer()">গ্যালারি</a></li>
+    <li><a href="join.html" onclick="closeDrawer()">আমাদের সাথে যুক্ত হোন</a></li>
+    <li><a href="contact.html" onclick="closeDrawer()">যোগাযোগ</a></li>
+  </ul>
+</div>
+<section class="page-banner">
+  <div class="banner-content">
+    <h1>কার্যক্রমসমূহ</h1>
+    <p>আমাদের নিয়মিত ও বিশেষ সমস্ত কার্যক্রম এক দৃষ্টিতে দেখুন এবং অংশগ্রহণের সুযোগ নিন।</p>
+  </div>
+</section>
+<section>
+  <div class="section-inner">
+    <h2 class="section-title">আমরা কী কী করে থাকি</h2>
+    <p class="section-sub">দাওয়াহ, শিক্ষা ও সমাজসেবার তিনটি প্রধান ধারায় আমাদের কার্যক্রম পরিকল্পিত ও পরিচালিত হয়।</p>
+    <div class="program-grid">
+
+      <!-- Card 1 -->
+      <div class="program-card">
+        <div class="card-image-placeholder">🌊</div>
+        <div class="card-body">
+          <div class="card-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            নিয়মিত কার্যক্রম
+          </div>
+          <div class="card-title">দুর্যোগ ত্রাণ ও পুনর্বাসন</div>
+          <div class="card-desc">প্রাকৃতিক দুর্যোগে ক্ষতিগ্রস্ত পরিবারকে খাদ্য, স্বাস্থ্যসেবা ও পুনর্বাসন সহায়তা প্রদান করা হয়।</div>
+          <a href="relief.html" class="btn-details">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="program-card">
+        <div class="card-image-placeholder">🎓</div>
+        <div class="card-body">
+          <div class="card-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            নিয়মিত কার্যক্রম
+          </div>
+          <div class="card-title">মেধাবী কার্যক্রম</div>
+          <div class="card-desc">সৎ, দক্ষ ও মানবিক মূল্যবোধসম্পন্ন প্রজন্ম বিনির্মাণের প্রয়াস।</div>
+          <a href="scholar.html" class="btn-details">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="program-card">
+        <div class="card-image-placeholder">🕌</div>
+        <div class="card-body">
+          <div class="card-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            নিয়মিত কার্যক্রম
+          </div>
+          <div class="card-title">দাওয়াহ কার্যক্রম</div>
+          <div class="card-desc">বিভিন্ন ছড়িয়ে দিয়ে ইসলামী চেতনায় উজ্জীবিত করতে আস-সুন্নাহ ফাউন্ডেশনের দাওয়াহমূলক উদ্যোগ।</div>
+          <a href="doa.html" class="btn-details">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="program-card">
+        <div class="card-image-placeholder">🌱</div>
+        <div class="card-body">
+          <div class="card-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            নিয়মিত কার্যক্রম
+          </div>
+          <div class="card-title">স্বাবলম্বীকরণ</div>
+          <div class="card-desc">এই কার্যক্রমের আওতায় কর্মহীন দরিদ্রদের উপার্জন উপকরণ দেওয়া হয়।</div>
+          <a href="self.html" class="btn-details">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="program-card">
+        <div class="card-image-placeholder">🏢</div>
+        <div class="card-body">
+          <div class="card-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            নিয়মিত কার্যক্রম
+          </div>
+          <div class="card-title">বৃক্ষরোপণ</div>
+          <div class="card-desc">সড়ক ও স্কুল চত্বর জুড়ে গাছ লাগিয়ে পরিবেশ ও প্রাকৃতিক ভারসাম্য বজায় রাখা হয়।</div>
+          <a href="tree.html" class="btn-details">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="program-card">
+        <div class="card-image-placeholder">🤲</div>
+        <div class="card-body">
+          <div class="card-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            নিয়মিত কার্যক্রম
+          </div>
+          <div class="card-title">কুরবানী</div>
+          <div class="card-desc">ঈদুল আজহাতে অসহায় পরিবারের মধ্যে কুরবানীর মাংস বিলিয়ে দেওয়া হয়।</div>
+          <a href="qurbani.html" class="btn-details">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="program-card">
+        <div class="card-image-placeholder">👶</div>
+        <div class="card-body">
+          <div class="card-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            নিয়মিত কার্যক্রম
+          </div>
+          <div class="card-title">এতিমকে সহায়তা</div>
+          <div class="card-desc">এতিমদের জন্য খাদ্য, শিক্ষা ও স্বাস্থ্যসেবা সহায়তা নিশ্চিত করা হয়।</div>
+          <a href="orphan.html" class="btn-details">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="program-card">
+        <div class="card-image-placeholder">💰</div>
+        <div class="card-body">
+          <div class="card-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            নিয়মিত কার্যক্রম
+          </div>
+          <div class="card-title">যাকাত কালেকশন</div>
+          <div class="card-desc">যাকাত সংগ্রহ করে স্বচ্ছভাবে সুবিধাবঞ্চিতদের মধ্যে বিতরণ করা হয়।</div>
+          <a href="zakat.html" class="btn-details">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+      <!-- Card 9 -->
+      <div class="program-card">
+        <div class="card-image-placeholder">🧥</div>
+        <div class="card-body">
+          <div class="card-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            নিয়মিত কার্যক্রম
+          </div>
+          <div class="card-title">শীতবস্ত্র বিতরণ</div>
+          <div class="card-desc">শীতকালে কম্বল, সোয়েটার ও উষ্ণ জুতা সহায়তা করা হয়।</div>
+          <a href="winter.html" class="btn-details">বিস্তারিত দেখুন</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="cta-banner">
+      <h2>আপনার সহায়তা হোক কর্মক্ষমতার শক্তি</h2>
+      <p>প্রতিটি কার্যক্রমের সফল বাস্তবায়নে আপনার দান, অংশগ্রহণ ও দোয়া সমান গুরুত্বপূর্ণ।</p>
+      <a href="index.html#donate-section" class="btn-secondary">সহযোগিতা করুন</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="name">আঞ্জুমানে খেদমতে কোরআন</div>
+      <p>এই প্রতিষ্ঠান ইসলামের শিক্ষা, মুসলিম সংস্কৃতি ও ধর্মীয় মূল্যবোধ বিকাশে, পবিত্র কোরআনের সঠিক শিক্ষা প্রচারের লক্ষ্যে আঞ্জুমানে খেদমতে কোরআন প্রতিষ্ঠিত ও পরিচালিত হচ্ছে।<br><br>ঠিকানাঃ কুদরত উল্লাহ জামে মসজিদ, বন্দরবাজার পয়েন্ট, সিলেট</p>
+    </div>
+    <div>
+      <h4>মেনু</h4>
+      <ul>
+        <li><a href="index.html">হোম</a></li>
+        <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+        <li><a href="programs.html">কার্যক্রমসমূহ</a></li>
+        <li><a href="index.html#gallery">গ্যালারি</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>যুক্ত হোন</h4>
+      <ul>
+        <li><a href="#">নিয়মিত দাতা</a></li>
+        <li><a href="#">সদস্য</a></li>
+        <li><a href="#">আজীবন ও দাতা সদস্য</a></li>
+        <li><a href="#">স্বেচ্ছাসেবক</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>অন্যান্য</h4>
+      <ul>
+        <li><a href="#">যোগাযোগ</a></li>
+        <li><a href="#">গোপনীয়তা নীতি</a></li>
+        <li><a href="#">পরিচালক পরিষদ</a></li>
+        <li><a href="#">বার্ষিক রিপোর্ট</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; ২০২৬ আঞ্জুমানে খেদমতে কোরআন। সর্বস্বত্ব সংরক্ষিত।</span>
+    <span>কুদরত উল্লাহ জামে মসজিদ, বন্দরবাজার পয়েন্ট, সিলেট</span>
+  </div>
+</footer>
+<script>
+  function openDrawer() {
+    document.getElementById('drawer').classList.add('open');
+    document.getElementById('overlay').classList.add('open');
+  }
+  function closeDrawer() {
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+</script>
+</body>
+</html>
